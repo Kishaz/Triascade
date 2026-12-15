@@ -1,4 +1,4 @@
-# Provenance / build script for the shipped CascadeScope assets. NOT required to
+# Provenance / build script for the shipped Triascade assets. NOT required to
 # run the app (the app already ships the frozen reference and example below).
 # Rebuilding needs the reference-cohort expression matrix, the 98-gene panel
 # definition, and an example-source cohort, which are NOT distributed, plus

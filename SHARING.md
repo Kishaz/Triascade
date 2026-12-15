@@ -1,4 +1,4 @@
-# Sharing CascadeScope with colleagues
+# Sharing Triascade with colleagues
 
 Two ways to let colleagues try the app without cloning it and installing R.
 

@@ -1,4 +1,4 @@
-name: Deploy CascadeScope (shinylive) to GitHub Pages
+name: Deploy Triascade (shinylive) to GitHub Pages
 
 # Builds the app into a static, in-browser (webR) site with shinylive and
 # publishes it to GitHub Pages. The configure-pages step enables Pages (source:
