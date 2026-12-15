@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="www/logo.png" alt="CascadeScope: Immune Cascade Index" width="460">
+  <img src="docs/triascade_logo.png" alt="Triascade: Immune Cascade Index" width="460">
 </p>
 
 <p align="center">
-  <b>CascadeScope</b>: score tumor RNA against the <b>Immune Cascade Index (ICI)</b> and see
+  <b>Triascade</b>: score tumor RNA against the <b>Immune Cascade Index (ICI)</b> and see
   <i>where immunity stalls</i>, one patient at a time.
 </p>
 
@@ -12,8 +12,8 @@
 </p>
 
 <p align="center">
-  <a href="https://Kishaz.github.io/CascadeScope/">
-    <img src="https://img.shields.io/badge/%E2%96%B6%20Launch%20app-in%20your%20browser-6A2C5A" alt="Launch CascadeScope in your browser">
+  <a href="https://kishaz.github.io/Triascade/">
+    <img src="https://img.shields.io/badge/%E2%96%B6%20Launch%20app-in%20your%20browser-6A2C5A" alt="Launch Triascade in your browser">
   </a>
   <a href="https://doi.org/10.5281/zenodo.23980406">
     <img src="https://zenodo.org/badge/DOI/10.5281/zenodo.23980406.svg" alt="DOI">
@@ -22,18 +22,19 @@
 
 ---
 
-<p align="center">
-  <img src="docs/architecture.png" alt="How CascadeScope works: the three-layer immune cascade, the scoring formula, the four archetypes, and the app's patient and cohort outputs" width="1000">
-</p>
+> **This branch holds the v1.0.0 release** archived on Zenodo, which scores each sample against a
+> frozen reference. Current development, including reference-free singscore scoring and the full
+> analysis code of the accompanying study, is on the
+> [`master`](https://github.com/Kishaz/Triascade/tree/master) branch.
 
 ## What this is
 
-**CascadeScope** is the software; the **Immune Cascade Index (ICI)** is the method it implements.
+**Triascade** is the software; the **Immune Cascade Index (ICI)** is the method it implements.
 
 - **Immune Cascade Index (ICI)** is the *science*: a 98-gene, three-layer transcriptomic framework
   for reading the anti-tumor immune response to checkpoint blockade, developed and validated in the
   manuscript.
-- **CascadeScope** is the *software*: a self-contained R/Shiny app that computes and visualizes the
+- **Triascade** is the *software*: a self-contained R/Shiny app that computes and visualizes the
   ICI for a single patient (or a cohort), locally. Your data never leaves the machine.
 
 The ICI reads the immune response as a three-stage **cascade** and scores each stage against a
@@ -51,7 +52,7 @@ flagged for attention (it marks where the cascade reads weakest, **not** a prove
 
 ## How it works
 
-The overview figure at the top walks through it end to end:
+The workflow, end to end:
 
 1. **Input:** a tumor RNA-seq gene × sample table (TPM, log-TPM, or counts).
 2. **Score:** each gene is self-normalized within the sample and compared to a **frozen 98-gene
@@ -70,11 +71,11 @@ The overview figure at the top walks through it end to end:
 - **Cohort explorer:** archetype proportions, layer-score distributions, a per-patient beeswarm
   (click a point or a table row to open that patient), and a cohort **PDF** report.
 - **About:** the method, the scale, the archetypes, and the research-use-only notice.
-- Colour-blind-safe palette by default (plus three alternatives); downloads in CSV / TSV / Excel.
+- Color-blind-safe palette by default (plus three alternatives); downloads in CSV / TSV / Excel.
 
 ## Try it online (no install)
 
-Click **[▶ Launch app](https://Kishaz.github.io/CascadeScope/)** to run CascadeScope entirely in your
+Click **[▶ Launch app](https://kishaz.github.io/Triascade/)** to run Triascade entirely in your
 browser, with no R and no server: a GitHub Action compiles it to a static [shinylive](https://posit-dev.github.io/shinylive/)
 bundle (R via **webR**) and publishes it to GitHub Pages on every push. The first load downloads the R
 packages (~30–60 MB) and is slow once, then caches. Excel import/export is not available in the browser
@@ -106,15 +107,15 @@ For an exact, locked environment use [`renv`](https://rstudio.github.io/renv/):
 Clone, then launch in one command (installs anything missing, then opens the app):
 
 ```bash
-git clone https://github.com/Kishaz/CascadeScope.git
-cd CascadeScope
+git clone --branch main https://github.com/Kishaz/Triascade.git
+cd Triascade
 Rscript run.R
 ```
 
 Or from R, in the repo folder:
 
 ```r
-shiny::runApp(".")   # or shiny::runApp("path/to/CascadeScope")
+shiny::runApp(".")   # or shiny::runApp("path/to/Triascade")
 ```
 
 Click **Load example cohort** in the sidebar to try it immediately with the bundled public data
@@ -150,7 +151,7 @@ Download a ready-made template from the sidebar (**Download an input template**)
 ## Repository layout
 
 ```
-CascadeScope/
+Triascade/
 ├── .github/workflows/      deploy.yml: builds the shinylive bundle, publishes to GitHub Pages
 ├── app.R                   UI + server (four tabs; reference registry; plot/report builders)
 ├── ici_locked_reference.R  scoring engine (freeze a reference; single-patient scoring)
@@ -173,7 +174,7 @@ see [`SHARING.md`](SHARING.md).
 
 ## Citing & license
 
-If you use CascadeScope or the Immune Cascade Index (ICI), please cite the archived software:
+If you use Triascade or the Immune Cascade Index (ICI), please cite the archived software (v1.0.0 was archived under the title below):
 
 > Mwamburi S, Bedi D, Huang F, Yates C. *CascadeScope: single-patient Immune Cascade Index (ICI) scoring.* Zenodo; 2026. https://doi.org/10.5281/zenodo.23980406
 
@@ -190,6 +191,6 @@ Released under the [MIT License](LICENSE). The bundled example data is a public 
 
 ## Research use only
 
-CascadeScope is an **investigational** research tool. It is **not** a validated clinical test, does
+Triascade is an **investigational** research tool. It is **not** a validated clinical test, does
 not replace approved biomarkers (PD-L1, TMB, MSI) or clinical judgment, and its mechanistic rationale
 is hypothesis-generating, not a treatment recommendation.
