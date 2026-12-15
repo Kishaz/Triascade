@@ -3,6 +3,10 @@
 </p>
 
 <p align="center">
+  <a href="https://kishaz.github.io/Triascade/"><img src="https://img.shields.io/badge/Open%20Triascade-runs%20in%20your%20browser-6A2C5A?style=for-the-badge" alt="Open Triascade (runs in your browser)" height="34"></a>
+</p>
+
+<p align="center">
   <b>Triascade</b> scores tumor RNA with the <b>Immune Cascade Index (ICI)</b> and reports which
   layer of the antitumor immune response reads weakest, for a single patient or a cohort.
 </p>
