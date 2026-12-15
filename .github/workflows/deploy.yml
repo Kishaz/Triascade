@@ -4,9 +4,8 @@ name: Deploy Triascade (shinylive) to GitHub Pages
 # publishes it to GitHub Pages. The configure-pages step enables Pages (source:
 # GitHub Actions) on first run, so no manual repo setup is needed.
 
+# The site is now built from the master branch. This copy runs only by hand.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

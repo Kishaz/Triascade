@@ -26,6 +26,8 @@
 > frozen reference. Current development, including reference-free singscore scoring and the full
 > analysis code of the accompanying study, is on the
 > [`master`](https://github.com/Kishaz/Triascade/tree/master) branch.
+> The hosted app at kishaz.github.io/Triascade is built from `master`, so it runs the current
+> version, not v1.0.0. To run v1.0.0, clone this branch and run it locally.
 
 ## What this is
 
