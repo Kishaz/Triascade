@@ -1,5 +1,5 @@
 # =============================================================================
-# Supplementary Figure S9: the Triascade tool as a data-flow schematic, from tumor
+# Figure S10 (file FigS9): the Triascade tool as a data-flow schematic, from tumor
 # RNA-seq to per-patient cascade read-outs. Boxes with square-cornered black
 # connectors, read left to right: INPUT -> HARMONIZE -> SCORE (reference-free signed
 # singscore) -> CALL the archetype (against a platform-matched comparison set) ->

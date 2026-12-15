@@ -4,7 +4,7 @@
 # stack_fig(stems, name) reads results/figures/panels/<stem>.png and writes
 # results/figures/composite/<name>.png. The editable SVG of a composite layout comes
 # from results/figures/compose_svgs.py.
-# No figure is stacked at present: Figure S6 is a single panel saved directly by
+# No figure is stacked at present: Figure S7 (file FigS6) is a single panel saved directly by
 # make_fig_addedvalue.R.
 # Assembly only: no data are read, so there is no chart choice here (see the panel scripts).
 # Run: from analysis/, Rscript make_supp_composites.R

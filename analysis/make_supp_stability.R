@@ -1,5 +1,5 @@
 # =============================================================================
-# Figure S7: leave-one-gene-out stability of the predictive signal.
+# Figure S9 (file FigS7): leave-one-gene-out stability of the predictive signal.
 # Each of the 41 Integration-layer genes is dropped in turn; the I-SPY2
 # singscore Integration x treatment interaction OR and the pembrolizumab-arm AUC
 # are recomputed. Tests whether a single gene drives the exploratory predictive signal.

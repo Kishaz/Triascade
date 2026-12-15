@@ -1,5 +1,5 @@
 # =============================================================================
-# Supplementary Figure S1: co-expression structure of the 98-gene ICI panel.
+# Figure S2 (files FigS1 and FigS1_alt): co-expression structure of the 98-gene ICI panel.
 # Empirical co-expression of the panel genes in IMvigor210 (n=348).
 # Spearman gene-gene correlation; (a) positive co-expression network (igraph, edges
 # at r >= 0.40) and (b) correlation heatmap. Produced in two colorings:
@@ -101,9 +101,43 @@ build <- function(scheme){
   leg <- make_leg(items, cmap, lcol)
   top <- tg(pa, "a") + tg(pb, "b") + plot_layout(widths=c(1.05,1))
   fig <- top / leg + plot_layout(heights=c(1, if(lcol==3) 0.12 else 0.08)) & theme(plot.margin=margin(2,2,2,2,"mm"))
-  # FigS1 (module coloring) is the supplementary figure; the direction coloring is an alternative view
+  # Module coloring is the supplementary figure (Figure S2 uses the FigS1_alt layout below); the direction coloring is an alternative view
   save_fig(fig, nm, width_mm=174, height_mm=if(lcol==3) 104 else 100,
            dir=if(nm=="FigS1") "../results/figures/composite" else "../results/figures/panels")
+  if (scheme == "module") {
+    ## Layout used for Figure S2 (saved as FigS1_alt; FigS1 above is the earlier layout). Panel b redrawn.
+    # data-to-viz: Network/Numeric > several numeric, correlation matrix (98 x 98) ->
+    #   heatmap / correlogram; kept the heatmap but ordered genes by average-linkage
+    #   clustering WITHIN each module (module order unchanged), drew the lower triangle only
+    #   (the matrix is symmetric) and outlined each module's triangular diagonal block, so the
+    #   module structure reads at print size. Caveats checked: order your data; diverging
+    #   palette centered on 0 with fixed limits -1 to 1.
+    mods <- asg$module[match(go, asg$gene)]
+    go2 <- unlist(lapply(paste0("M",1:6), function(m){ g <- go[mods==m]
+      if (length(g) < 3) return(g); h <- hclust(as.dist(1 - C[g,g]), method="average"); g[h$order] }))
+    n <- length(go2); ix <- setNames(seq_len(n), go2)
+    HD2 <- data.frame(gi=rep(go2, each=n), gj=rep(go2, times=n), r=as.vector(C[go2,go2]))
+    HD2 <- HD2[ix[HD2$gj] >= ix[HD2$gi], ]
+    HD2$x <- ix[HD2$gi]; HD2$y <- n - ix[HD2$gj] + 1
+    m2 <- asg$module[match(go2, asg$gene)]
+    blk <- do.call(rbind, lapply(paste0("M",1:6), function(m){ p <- which(m2==m)
+      data.frame(m=m, s=min(p), e=max(p)) }))
+    pb2 <- ggplot(HD2, aes(x, y, fill=r)) + geom_tile() +
+      scale_fill_gradient2(low=SAND_DEEP, mid="white", high=PLUM, midpoint=0, limits=c(-1,1),
+        labels=function(b) sub("^-", "\u2212", sprintf("%.1f", b)),
+        name="Spearman r", guide=guide_colourbar(barheight=unit(20,"mm"), barwidth=unit(2.4,"mm"))) +
+      geom_polygon(data=do.call(rbind, lapply(seq_len(nrow(blk)), function(i){ s <- blk$s[i]; e <- blk$e[i]
+                     data.frame(m=blk$m[i], px=c(s-0.5, s-0.5, e+0.5), py=c(n-s+1.5, n-e+0.5, n-e+0.5)) })),
+                   aes(px, py, group=m), inherit.aes=FALSE, fill=NA, colour=INK, linewidth=0.35, linejoin="mitre") +
+      annotate("tile", x=seq_len(n), y=-1.5, height=3, fill=MODCOL[m2]) +
+      annotate("text", x=(blk$s+blk$e)/2, y=-5.2, label=blk$m, family=PUB_FONT, size=(PT_BASE-2)/.pt, colour=INK) +
+      coord_equal(clip="off") + theme_void() +
+      theme(legend.title=element_text(size=PT_BASE-1,colour=INK,family=PUB_FONT),
+            legend.text=element_text(size=PT_BASE-2,colour=INK,family=PUB_FONT), plot.margin=margin(1,1,1,4,"mm"))
+    top2 <- tg(pa, "a") + tg(pb2, "b") + plot_layout(widths=c(1.05,1))
+    fig2 <- top2 / leg + plot_layout(heights=c(1, 0.12)) & theme(plot.margin=margin(2,2,2,2,"mm"))
+    save_fig(fig2, "FigS1_alt", width_mm=174, height_mm=104, dir="../results/figures/composite")
+  }
 }
 build("dir"); build("module")
 # Supplementary module-membership table: the full 98-gene assignment (all 100 layer

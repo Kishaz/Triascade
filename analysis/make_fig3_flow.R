@@ -5,8 +5,9 @@
 #   left  : transcriptome -> rank genes in own transcriptome (singscore) -> S/I/E layer scores ->
 #           Integration score -> predicted response
 #   right : pooled responder-vs-nonresponder cohort-median Integration (within-cohort z;
-#           cohort-level analysis) across the 12 validation cohorts, annotated with the
-#           random-effects pooled AUC (not a pooled-ROC AUC, which cohort offsets would distort).
+#           cohort-level analysis) across the 12 validation cohorts. No annotation on the plot;
+#           the random-effects pooled AUC (not a pooled-ROC AUC, which cohort offsets would
+#           distort) is printed to the console for the legend.
 # Numbers read from pancancer_validation.rds + ICI_benchmark_pooled_auc.csv; never typed.
 # Style: ici_theme.R; all text black.
 # Output: results/figures/panels/Fig3a_flow (editable SVG and PNG via save_fig).
@@ -74,16 +75,14 @@ pData <- ggplot(dd, aes(resp, z, fill = resp)) +
   scale_fill_manual(values = c(NR = NEUTRAL, R = cI), guide = "none") +
   scale_y_continuous("Integration, cohort-median (z)", breaks = seq(-2, 2, 1)) +
   scale_x_discrete(NULL, labels = c(NR = "Nonresponder", R = "Responder")) +
-  labs(subtitle = paste0(auclab, "\n", nlab)) +
   theme_publication(grid = "y") +
   theme(axis.text.x = element_text(size = PT_BASE + 1, colour = INK, face = 2),
         axis.text.y = element_text(size = PT_BASE, colour = INK),
         axis.title.y = element_text(size = PT_AXIS_TITLE, colour = INK),
-        plot.subtitle = element_text(size = PT_BASE - 0.5, colour = INK, hjust = 0.5, margin = margin(b = 2)),
         plot.margin = margin(2, 3, 2, 3, "mm"))
 
 p <- pFlow + pData + plot_layout(widths = c(2.15, 1))
 FIG_W_DOUBLE <- 320                       # lift save_fig's double-column width cap for this wide panel
 save_fig(p, "Fig3a_flow", width_mm = 234, height_mm = 58, dir = "../results/figures/panels")
-cat(sprintf("done - Fig3a_flow: pooled %d patients (R=%d, NR=%d), %s\n",
-            nrow(dd), sum(dd$resp == "R"), sum(dd$resp == "NR"), auclab))
+cat(sprintf("done - Fig3a_flow: pooled %d patients (R=%d, NR=%d), %s, %s\n",
+            nrow(dd), sum(dd$resp == "R"), sum(dd$resp == "NR"), auclab, nlab))

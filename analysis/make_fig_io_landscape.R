@@ -7,7 +7,7 @@
 # approval landscape; EMA approvals from EPARs. Compiled as of 2026-11-05.
 # Input: results/tables/ICI_io_approval_landscape.csv (per-indication, with per-row sources).
 # Outputs: results/tables/ICI_io_regimen_counts_by_cancer.csv and
-#          results/figures/panels/FigS8 (via save_fig).
+#          results/figures/panels/FigS8 (Figure S4; via save_fig).
 # Run: Rscript analysis/make_fig_io_landscape.R
 # =============================================================================
 suppressPackageStartupMessages({ library(ggplot2) })

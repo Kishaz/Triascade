@@ -91,6 +91,44 @@ ggsave("../results/figures/panels/Fig3e_alluvial.svg", p, width=w, height=h,
        device=if(requireNamespace("svglite",quietly=TRUE)) svglite::svglite else "svg")
 if(file.exists("svg_join_text.py")) system("python3 svg_join_text.py ../results/figures/panels/Fig3e_alluvial.svg", ignore.stdout=TRUE, ignore.stderr=TRUE)
 
+## ---- the same alluvial in the style of the hand-edited Fig 3 master ----------
+# (results/figures/composite/edits/retired/Fig3_edits_stale.svg, panel e): same data
+# and colors as above; large bold stage titles set vertically above the strata,
+# wider stage spacing, capitalized labels, horizontal labels on the small cancer
+# strata, text sizes as measured on that panel. Drawn at its size (87 x 118 mm).
+# data-to-viz: Categoric > several categorical variables, nested flows -> sankey /
+# alluvial / treemap / grouped bars; alluvial kept (cancer -> archetype -> response
+# is a flow); caveat checked: ribbon widths are counts, ordered by response rate.
+CLAB <- c(`immune-intact`="Immune-intact", `Execution-impaired`="Execution-impaired", blocked="Blocked", cold="Cold")
+alc2 <- alc; alc2$Archetype <- factor(CLAB[as.character(alc2$Archetype)], levels=unname(CLAB))
+SLAB2 <- function(s) ifelse(s == "Execution-impaired", "Execution-\nimpaired", as.character(s))
+pal2 <- setNames(unname(ACOL[ARCH]), unname(CLAB))
+p2 <- ggplot(alc2, aes(y=n, axis1=Cancer, axis2=Archetype, axis3=Response)) +
+  geom_alluvium(aes(fill=Archetype), width=0.33, alpha=0.78, colour=NA) +
+  geom_stratum(width=0.33, fill="grey96", colour="grey45", linewidth=0.3) +
+  geom_text(stat="stratum", aes(label=after_stat(SLAB2(stratum)),
+                                angle=after_stat(ifelse(x > 1 | count >= 60, 90, 0)),
+                                size=after_stat(ifelse(x == 1 & count < 60, 5.5, 6)/.pt)),
+            family=PUB_FONT, colour=INK, lineheight=0.9) +
+  scale_size_identity() +
+  scale_fill_manual(values=pal2, name=NULL) +
+  scale_x_continuous(breaks=1:3, labels=c("Cancer type","Archetype","ICB response"),
+                     expand=expansion(add=c(0.17,0.17)), position="top") +
+  coord_cartesian(clip="off") +
+  guides(fill=guide_legend(nrow=1, override.aes=list(colour="white"))) +
+  theme_void(base_family=PUB_FONT) +
+  theme(axis.text.x.top=element_text(size=10, colour=INK, face=2, angle=90, hjust=0, vjust=0.5,
+                                     margin=margin(b=3)),
+        legend.position="bottom", legend.text=element_text(size=8, colour=INK),
+        legend.key.size=unit(3.2,"mm"), legend.margin=margin(t=2),
+        plot.margin=margin(2,2,2,2,"mm"),
+        plot.background=element_rect(fill="white", colour=NA))
+ggsave("../results/figures/panels/Fig3e_alluvial_classic.png", p2, width=87*MM_TO_IN, height=118*MM_TO_IN, dpi=600,
+       device=if(requireNamespace("ragg",quietly=TRUE)) ragg::agg_png else "png")
+ggsave("../results/figures/panels/Fig3e_alluvial_classic.svg", p2, width=87*MM_TO_IN, height=118*MM_TO_IN,
+       device=if(requireNamespace("svglite",quietly=TRUE)) svglite::svglite else "svg")
+if(file.exists("svg_join_text.py")) system("python3 svg_join_text.py ../results/figures/panels/Fig3e_alluvial_classic.svg", ignore.stdout=TRUE, ignore.stderr=TRUE)
+
 ## ---- supplementary table: archetype composition + response rate per cohort --
 comp <- do.call(rbind, lapply(ORDER, function(k){ s<-R[[k]]$scores; a<-classify(s)
   tb <- table(factor(a, ARCH))

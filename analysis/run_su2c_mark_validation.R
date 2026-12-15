@@ -135,7 +135,7 @@ fwrite(data.frame(sample = sid, y = y, monotherapy = mono,
                   GEP = bench$GEP, IFNG = bench$IFNG, CYT = bench$CYT, CD274 = bench$CD274),
        "../results/tables/ICI_su2c_mark_scores.csv")
 fwrite(data.frame(sample = sid, cm_call_flip_rate = flip),
-       "../results/tables/ICI_su2c_mark_flip_by_patient.csv")   # per-patient, for Figure S10
+       "../results/tables/ICI_su2c_mark_flip_by_patient.csv")   # per-patient, for Figure S8 (file FigS10)
 
 cat("\n== 1. n=1 invariance ==\n"); print(inv); print(inv_cm)
 cat(sprintf("\n== 2-3. AUC (all n=%d, R %d) ==\n", all_res$n, all_res$nR)); print(all_res$auc, row.names = FALSE)

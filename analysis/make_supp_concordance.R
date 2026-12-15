@@ -1,5 +1,5 @@
 # =============================================================================
-# Figure S3: concordance of the two scoring schemes.
+# Figure S3 (files FigS3 and FigS3_alt): concordance of the two scoring schemes.
 # Cohort-level analyses use binary cohort-median scores; single-patient analyses
 # use reference-free singscore. This figure tests whether the two agree across the
 # 12 validation cohorts, so that cohort-level findings carry over to the
@@ -70,3 +70,55 @@ fig <- pa + pb + plot_layout(widths=c(1, 1.1)) &
 save_fig(fig, "FigS3", width_mm=174, height_mm=84, dir="../results/figures/composite")
 cat(sprintf("done: pooled r=%.3f (n=%d); per-cohort r median=%.2f range %.2f-%.2f; median-split agreement median=%.0f%%\n",
             r_all, nrow(D), med_r, min(PC$r), max(PC$r), 100*median(PC$agree)))
+
+# =============================================================================
+# Layout used for Figure S3 (saved as FigS3_alt; FigS3 above is the earlier layout)
+# =============================================================================
+PC2 <- do.call(rbind, lapply(WORKS, function(k){ s <- R[[k]]$scores; n <- nrow(s)
+  r <- cor(s$integ_cohort, s$integ_ss); zr <- atanh(r); se <- 1/sqrt(n - 3)
+  data.frame(key=k, n=n, r=r, lo=tanh(zr - 1.96*se), hi=tanh(zr + 1.96*se),
+             agree=mean((s$integ_cohort>=median(s$integ_cohort))==(s$integ_ss>=median(s$integ_ss)))) }))
+PC2$lab <- sprintf("%s · %s", CANC[sapply(PC2$key, function(k) R[[k]]$cancer)], DISP[PC2$key])
+PC2 <- PC2[order(PC2$r), ]; PC2$lab <- factor(PC2$lab, levels=PC2$lab)
+# per-patient median-split call agreement, pooled over cohorts (cohort's own medians)
+agree_all <- mean(unlist(lapply(WORKS, function(k){ s <- R[[k]]$scores
+  (s$integ_cohort>=median(s$integ_cohort))==(s$integ_ss>=median(s$integ_ss)) })))
+
+# data-to-viz: Numeric > two numeric variables, not ordered, several hundred points (near the
+#   many-points branch) -> scatter / 2D density / hexbin; chose points under 2D
+#   density contours, so the bulk of the cloud reads despite overlap; identity line
+#   for direct agreement. Caveat checked: overplotting (small points, alpha, contours).
+pa2 <- ggplot(D, aes(cm, ss)) +
+  geom_abline(slope=1, intercept=0, linetype=2, linewidth=0.35, colour=INK) +
+  geom_point(size=0.7, alpha=0.30, colour=PLUM, stroke=0) +
+  geom_density_2d(colour=PLUM, linewidth=0.35, bins=6) +
+  annotate("text", x=Inf, y=-Inf, hjust=1, vjust=-0.25, lineheight=1.05,
+           label=sprintf("r = %.2f\nn = %d", r_all, nrow(D)),   # call agreement goes in the legend (console line below)
+           family=PUB_FONT, size=PT_ANNOT/.pt, colour=INK) +
+  scale_x_continuous(labels=minus, breaks=-3:3) + scale_y_continuous(labels=minus, breaks=-3:4) +
+  labs(x="Integration, cohort-median (z)", y="Integration, singscore (z)", tag="a") +
+  coord_equal() + theme_publication(grid="none")
+
+# data-to-viz: Num & Cat > one value per group (12 cohorts) -> lollipop / barplot /
+#   dot; chose an ordered dot with its 95% CI (Fisher z) instead of a lollipop, since
+#   stems from 0 carry no information here and n differs widely between cohorts;
+#   no side columns. Caveats checked:
+#   ordered by r; no bars, so the axis need not start at 0.
+xr <- c(0.2, 1)
+pb2 <- ggplot(PC2, aes(r, lab)) +
+  geom_vline(xintercept=med_r, linetype=2, linewidth=0.35, colour=INK) +
+  geom_errorbar(aes(xmin=lo, xmax=hi), width=0, linewidth=0.5, colour=MUTED, orientation="y") +
+  geom_point(size=2.1, colour=PLUM) +
+  annotate("text", x=med_r - 0.01, y=nrow(PC2)+0.9, label=sprintf("median r = %.2f", med_r), hjust=1, vjust=0,
+           family=PUB_FONT, size=PT_ANNOT/.pt, colour=INK) +
+  scale_x_continuous("Per-cohort Pearson r (95% CI)", breaks=seq(0.2, 1, 0.2)) +
+  scale_y_discrete(expand=expansion(add=c(0.6, 1.3))) +
+  coord_cartesian(xlim=xr, clip="off") +
+  labs(y=NULL, tag="b") + theme_publication(grid="none") +
+  theme(plot.margin=margin(2, 4, 2, 2, "mm"))
+
+fig2 <- pa2 + pb2 + plot_layout(widths=c(1, 1)) &
+  theme(plot.tag=element_text(face="bold", size=PT_PANEL_TAG, family=PUB_FONT, colour=INK))
+save_fig(fig2, "FigS3_alt", width_mm=174, height_mm=88, dir="../results/figures/composite")
+cat(sprintf("alt: pooled median-split call agreement %.1f%%; per-cohort CI widest %s\n",
+            100*agree_all, PC2$lab[which.max(PC2$hi-PC2$lo)]))
