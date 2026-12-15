@@ -19,6 +19,7 @@ library(shiny); library(bslib); library(plotly); library(DT); library(ggplot2); 
 # optional: CSV / TSV work without them, so the app still loads where they are
 # unavailable (e.g. the in-browser webR build).
 source("ici_locked_reference.R"); source("score_cohort.R")
+TRIASCADE_VERSION <- "2.0.0-dev"   # software version; the panel version is stored in references/*.rds
 `%||%` <- function(a, b) if (is.null(a)) b else a
 
 
@@ -316,8 +317,8 @@ build_report <- function(p, a, cov, np, arch = DEF$arch, lay = DEF$lay, smz = NU
     (if (!is.null(drv)) annotate("text",x=0,y=0.98,hjust=0,vjust=1,label=wrap(drv,84),fontface=2,size=3.3,colour="black")) +
     annotate("text",x=0,y=0.80,hjust=0,vjust=1,label=wrap(paste0("Lowest-layer biology (investigational): ",BIO_LEAD[[ar]],"  Programs for investigation: ",paste(BIO_CHIPS[[ar]],collapse=", "),"."),92),size=3.0,colour="black",lineheight=0.95)+
     annotate("text",x=0,y=0.52,hjust=0,vjust=1,label=wrap(GAUGE_CAP,100),size=2.9,colour="black",lineheight=0.95)+
-    annotate("text",x=0,y=0.30,hjust=0,vjust=1,label=wrap(sprintf("Method: %s (%d genes), reference-free signed singscore within each tumor's transcriptome; standardized read-outs %s; panel coverage %d/%d; built %s.",
-             a$version,a$n_genes,basis,cov,np,as.character(a$built)),104),size=2.85,colour="black",lineheight=0.95)+
+    annotate("text",x=0,y=0.30,hjust=0,vjust=1,label=wrap(sprintf("Method: Triascade %s, %s (%d genes), reference-free signed singscore within each tumor's transcriptome; standardized read-outs %s; panel coverage %d/%d; panel file built %s.",
+             TRIASCADE_VERSION,a$version,a$n_genes,basis,cov,np,as.character(a$built)),104),size=2.85,colour="black",lineheight=0.95)+
     annotate("text",x=0,y=0.13,hjust=0,vjust=1,label=wrap(RUO,104),size=2.8,colour="black",lineheight=0.95)
   if (!is.null(smz)) {
     dd <- build_drilldown(smz, p$floor_layer, lay) +
@@ -342,7 +343,7 @@ build_cohort_report <- function(scores, a, cov, np, arch = DEF$arch, lay = DEF$l
     annotate("text",x=0,y=0.16,hjust=0,vjust=1,size=3.5,colour="black",
       label=sprintf("Median layer scores (standardized vs comparison set):   Sensory %+.2f    Integration %+.2f    Execution %+.2f", medz[1], medz[2], medz[3]))
   bottom <- ggplot()+xlim(0,1)+ylim(0,1)+theme_void()+
-    annotate("text",x=0,y=0.85,hjust=0,vjust=1,size=2.9,colour="black", label=sprintf("%s  |  %s", a$version, as.character(a$built)))+
+    annotate("text",x=0,y=0.85,hjust=0,vjust=1,size=2.9,colour="black", label=sprintf("Triascade %s  |  %s  |  panel file built %s", TRIASCADE_VERSION, a$version, as.character(a$built)))+
     annotate("text",x=0,y=0.5,hjust=0,vjust=1,size=2.9,colour="black",lineheight=0.95,label=wrap(RUO))
   top / (build_archetype_bar(scores, arch) | build_layer_violin(scores, lay)) / bottom + plot_layout(heights=c(0.9,1.3,0.5))
 }
@@ -406,7 +407,10 @@ about_tab <- nav_panel(title = tagList(icon("circle-info"), " About"), value = "
         "- Upload the **whole transcriptome** (at least 10,000 genes), not only the panel genes: each gene is ranked against all genes in the sample.",
         "- A single patient is a one-sample file. Its raw scores are **cohort-independent**; to call its archetype, add a matched reference set of at least 30 tumors.",
         sep="\n")),
-      div(style="font-size:0.74rem;color:#000;border-top:1px solid #000;padding-top:8px;margin-top:4px", RUO))))
+      div(style="font-size:0.74rem;color:#000;border-top:1px solid #000;padding-top:8px;margin-top:4px", RUO),
+      div(style="font-size:0.74rem;color:#000;margin-top:6px",
+          sprintf("Triascade %s  ·  ICI panel v1 (98 genes)  ·  signed singscore  ·  MIT License  ·  ", TRIASCADE_VERSION),
+          tags$a(href="https://github.com/Kishaz/Triascade", target="_blank", "source code and citation")))))
 
 # ---- first-load landing (shown until a file or the example is loaded) --------
 landing_card <- card(class = "border-0 shadow-none",
@@ -686,8 +690,8 @@ server <- function(input, output, session) {
   output$rep_stamp <- renderUI({ req(res()); a<-assets(); st<-studylab()
     pre <- if (nzchar(st)) sprintf("Study: %s  ·  ", st) else ""
     div(style="font-size:0.74rem;color:#000000",
-        sprintf("%sGenerated %s  ·  %s (%d genes)  ·  reference-free signed singscore  ·  standardized read-outs %s  ·  coverage %d/%d  ·  built %s",
-                pre, Sys.Date(), a$version, a$n_genes, res()$basis_label, res()$coverage, res()$n_panel, as.character(a$built))) })
+        sprintf("%sGenerated %s  ·  Triascade %s  ·  %s (%d genes)  ·  reference-free signed singscore  ·  standardized read-outs %s  ·  coverage %d/%d  ·  panel file built %s",
+                pre, Sys.Date(), TRIASCADE_VERSION, a$version, a$n_genes, res()$basis_label, res()$coverage, res()$n_panel, as.character(a$built))) })
   output$gauge <- renderPlot({ req(patient()); build_gauge(patient(), pal()$lay) }, res=108)
   output$drill <- renderPlot({ req(psub()); build_drilldown(psub(), patient()$floor_layer, pal()$lay) }, res=108)
   output$drill_text <- renderUI({ req(psub()); div(style="font-size:0.88rem;color:#000000;margin-top:6px",

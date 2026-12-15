@@ -47,7 +47,7 @@ requires a free account.
    rsconnect::setAccountInfo(name="<account>", token="<token>", secret="<secret>")
    rsconnect::deployApp("app", appFiles = c(
      "app.R", "ici_locked_reference.R", "score_cohort.R",
-     "references/ICI_v2_singscore.rds", "example_cohort.csv", "www/icon.svg"))
+     "references/ICI_panel_v1.rds", "example_cohort.csv", "www/icon.svg"))
    ```
 
 The app then runs on an R server with the same behavior as a local installation.

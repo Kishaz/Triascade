@@ -8,6 +8,7 @@ abstract: >-
   its own transcriptome. Immune archetypes are called against a comparison set of
   tumors profiled the same way. Research use only.
 type: software
+version: 2.0.0-dev
 authors:
   - family-names: Mwamburi
     given-names: Samuel

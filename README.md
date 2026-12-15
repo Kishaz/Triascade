@@ -12,6 +12,11 @@ This repository holds Triascade and the analysis code of the study that develope
 shows how to run the analysis. It does not contain the study's data, results, tables or figures,
 which are unpublished. A worked example on simulated data runs every step of the workflow.
 
+<p align="center">
+  <img src="schematic/triascade_overview.png" alt="How Triascade works. (a) Each tumor's RNA-seq is ranked within its own transcriptome, the 98-gene panel is split into Sensory, Integration and Execution layers of activating and suppressive genes, and signed singscore gives one score per layer. (b) Against a comparison set of at least 30 tumors profiled the same way, each layer is standardized and the lowest layer below -0.5 SD names the archetype: cold, blocked, execution-impaired or immune-intact. (c) Triascade's output for the bundled example cohort: the layer gauge and cascade view of one tumor called Blocked, and the archetype breakdown of the cohort." width="900">
+</p>
+<p align="center"><sub>Panels a and b are schematic. Panel c is Triascade's own output for the bundled example cohort (a public IMvigor210 subset), as shown after "Try example cohort". Silhouettes and organs: <a href="https://smart.servier.com">Servier Medical Art</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Script: <a href="schematic/make_overview.R"><code>schematic/make_overview.R</code></a>.</sub></p>
+
 ## Quick start
 
 Triascade runs in the browser, with no installation, at **https://kishaz.github.io/Triascade/**.
@@ -87,6 +92,7 @@ plot. It needs the R packages `data.table`, `pROC` and `ggplot2`, and runs in un
 │   └── svg_join_text.py   post-processes saved SVGs so each label is one editable text object
 ├── app/               Triascade R/Shiny application
 ├── example/           simulated data and a script that runs the workflow on it
+├── schematic/         overview figure (PNG, editable SVG) and the script that draws it
 ├── tests/testthat/    unit tests of the scoring code and the app
 └── .github/           tests and example on every push, browser build of the app, issue template
 ```
@@ -139,13 +145,24 @@ Report problems as GitHub issues, using the bug report template. See
 
 ## Citation
 
-Citation metadata are in [`CITATION.cff`](CITATION.cff). A manuscript describing the ICI is in
-preparation.
+A manuscript describing the ICI is in preparation. Until it is published, please cite the software
+using [`CITATION.cff`](CITATION.cff) (GitHub shows it as "Cite this repository").
+
+## Versions
+
+The software, the gene panel and the scoring method are versioned separately, and every report
+records all three. The current software is Triascade 2.0.0 (in development). It scores
+ICI panel v1 (98 genes) by signed singscore. Release 1.0.0 scored the same panel against a frozen
+reference. Changes are listed in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Attribution
 
 Organ, cell and vessel illustrations in `analysis/assets/icons/` are from **Servier Medical Art
 (smart.servier.com), licensed under CC BY 4.0**. Other icons are from Bioicons (CC0).
+
+## Authors
+
+Samuel Mwamburi, Deepa Bedi, Fengyuan Huang and Clayton Yates.
 
 ## License
 

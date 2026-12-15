@@ -22,3 +22,9 @@ test_that("the analysis and app copies of the scoring module are identical", {
   b <- readLines(file.path(APP, "ici_locked_reference.R"))
   expect_identical(a, b)
 })
+
+test_that("the panel file is labeled with its panel version", {
+  expect_equal(ASSETS$version, "ICI panel v1")
+  expect_equal(ASSETS$panel_version, "v1")
+  expect_equal(ASSETS$method, "singscore")
+})

@@ -59,3 +59,7 @@ analysis/export_supp_tables.R
 app/docs/
 app/make_app_assets.R
 example/data/
+
+# local only: slide decks and their build tooling, Claude Code launch config
+presentation/
+.claude/

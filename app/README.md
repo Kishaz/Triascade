@@ -15,9 +15,14 @@
 
 ## Overview
 
+<p align="center">
+  <img src="../schematic/triascade_overview.png" alt="How Triascade works. (a) Each tumor's RNA-seq is ranked within its own transcriptome, the 98-gene panel is split into Sensory, Integration and Execution layers of activating and suppressive genes, and signed singscore gives one score per layer. (b) Against a comparison set of at least 30 tumors profiled the same way, each layer is standardized and the lowest layer below -0.5 SD names the archetype: cold, blocked, execution-impaired or immune-intact. (c) Triascade's output for the bundled example cohort: the layer gauge and cascade view of one tumor called Blocked, and the archetype breakdown of the cohort." width="900">
+</p>
+<p align="center"><sub>Panels a and b are schematic. Panel c is Triascade's own output for the bundled example cohort (a public IMvigor210 subset), as shown after "Try example cohort". Silhouettes and organs: <a href="https://smart.servier.com">Servier Medical Art</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Script: <a href="../schematic/make_overview.R"><code>schematic/make_overview.R</code></a>.</sub></p>
+
 - The **Immune Cascade Index (ICI)** is the method: a 98-gene, three-layer transcriptomic framework
-  for reading the antitumor immune response to checkpoint blockade, developed and validated in the
-  accompanying manuscript.
+  for reading the antitumor immune response to checkpoint blockade, developed in the accompanying
+  study (manuscript in preparation).
 - **Triascade** is the software: a self-contained R/Shiny application that computes and displays
   the ICI for a single patient or a cohort. All computation runs locally, and uploaded data are not
   transmitted.
@@ -78,7 +83,7 @@ install.packages(c("shiny", "bslib", "plotly", "DT",
 ```
 
 <details>
-<summary>Versions this release was tested with</summary>
+<summary>Package versions Triascade 2.0.0-dev was tested with</summary>
 
 ```
 R 4.5.1
@@ -120,7 +125,7 @@ Download a ready-made template from the sidebar (**Download an input template**)
 ## Reproducibility
 
 - **Reference-free scoring.** Scores are signed singscore within each sample. The panel and alias
-  map are in [`references/ICI_v2_singscore.rds`](references/ICI_v2_singscore.rds). Given the same
+  map are in [`references/ICI_panel_v1.rds`](references/ICI_panel_v1.rds). Given the same
   input, the output is deterministic.
 - **Cohort-independent scores, matched comparisons.** Each sample is ranked against its own
   transcriptome, so a patient's raw scores are identical alone or in a cohort. The archetype is
@@ -128,7 +133,7 @@ Download a ready-made template from the sidebar (**Download an input template**)
   size at which at most 10% of calls differ from the full-cohort call. When a
   reference set is used, upload and reference are scored on their shared genes, and the app warns
   if they share fewer than 90%.
-- **Versioned registry.** Every report is stamped with the panel version, the comparison set, gene coverage,
+- **Versioned registry.** Every report is stamped with the Triascade version, the panel version, the comparison set, gene coverage,
   and build date. A new `references/*.rds` file placed in the folder appears in the selector without code changes.
 - **Self-contained.** This folder has everything needed to run (app code, scoring engine, panel,
   example data, assets). No internet or external database is required at run time.
@@ -138,11 +143,11 @@ Download a ready-made template from the sidebar (**Download an input template**)
 ```
 app/
 ├── app.R                   user interface and server (tabs, panel registry, optional matched reference set, plot and report builders)
-├── ici_locked_reference.R  scoring engine (singscore and the other scorers used in the manuscript)
+├── ici_locked_reference.R  scoring engine (singscore and the other scorers used in the study)
 ├── score_cohort.R          preprocessing, score_uploaded(), per-gene / sub-module detail
 ├── run.R                   launcher (installs missing packages, starts the app)
 ├── references/
-│   └── ICI_v2_singscore.rds panel and alias map
+│   └── ICI_panel_v1.rds    98-gene panel (v1) and alias map
 ├── example_cohort.csv      example upload (public IMvigor210 subset)
 ├── www/                    logo and favicon (icon.svg/png, logo.svg/png)
 ├── README.md               this file
@@ -157,7 +162,9 @@ Deployment as a static in-browser bundle or as a hosted application is described
 
 ## Citation and license
 
-Please cite the ICI manuscript when using Triascade or the ICI.
+A manuscript describing the ICI is in preparation. Until it is published, please cite the
+software using the metadata in [`CITATION.cff`](../CITATION.cff) (GitHub shows it as "Cite this
+repository").
 
 Source code: **https://github.com/Kishaz/Triascade**
 
@@ -166,7 +173,9 @@ Released under the [MIT License](LICENSE). The bundled example data are a public
 ## Authors
 
 - Samuel Mwamburi
-- [@deepabedi](https://github.com/deepabedi)
+- Deepa Bedi ([@deepabedi](https://github.com/deepabedi))
+- Fengyuan Huang
+- Clayton Yates
 
 ## Research use only
 

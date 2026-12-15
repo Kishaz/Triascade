@@ -5,6 +5,6 @@ local({ owd <- setwd(APP); on.exit(setwd(owd))
   source("ici_locked_reference.R", local = globalenv())
   source("score_cohort.R", local = globalenv()) })
 
-ASSETS  <- readRDS(file.path(APP, "references", "ICI_v2_singscore.rds"))
+ASSETS  <- readRDS(file.path(APP, "references", "ICI_panel_v1.rds"))
 EXAMPLE <- local({ x <- read.csv(file.path(APP, "example_cohort.csv"), check.names = FALSE)
   m <- as.matrix(x[, -1]); rownames(m) <- x[[1]]; m })
