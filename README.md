@@ -161,7 +161,7 @@ Triascade/
 │   └── ICI_v1.rds          frozen locked reference (per-gene distributions + panel + metadata)
 ├── example_cohort.csv      example upload (public IMvigor210 subset)
 ├── www/                    logo + favicon (icon.svg/png, logo.svg/png)
-├── docs/architecture.svg   the "how it works" schematic (editable) + .png
+├── docs/triascade_logo.png   logo shown in this README
 ├── README.md               this file
 ├── SHARING.md              how to share a running copy with colleagues (static bundle / shinyapps.io)
 └── LICENSE                 MIT License
