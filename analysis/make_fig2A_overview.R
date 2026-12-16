@@ -58,11 +58,9 @@ ASX <- c(10, 16, 22)                  # x of the S/I/E signature-code columns (a
 ASCOL <- unname(col[c("Sense","Integration","Execution")])
 
 # =============================================================================
-# Text sizes are written on a 6.3-10.5 design scale and printed at 6-8 pt (Cell Press
-# asks for about 6-8 pt at print size): fs() maps the design scale linearly onto 6-8 pt.
-fs <- function(size) pmin(8, pmax(6, 6 + (size - 6.3) * 2 / 4.2))
+FSCALE <- 1.16   # global font bump (legibility prioritized)
 txt <- function(x,y,lab,size=9,face=1,colour=INK,hjust=0.5,parse=FALSE)
-  annotate("text", x=x, y=y, label=lab, family=PUB_FONT, size=fs(size)/.pt, fontface=face, colour=colour, hjust=hjust, parse=parse)
+  annotate("text", x=x, y=y, label=lab, family=PUB_FONT, size=size*FSCALE/.pt, fontface=face, colour=colour, hjust=hjust, parse=parse)
 rect <- function(xmin,xmax,ymin,ymax,fill,colour,lwd=0.6)
   annotate("rect", xmin=xmin,xmax=xmax,ymin=ymin,ymax=ymax,fill=fill,colour=colour,linewidth=lwd)
 harrow <- function(x,xend,y) annotate("segment", x=x,xend=xend,y=y,yend=y,
@@ -113,7 +111,7 @@ for (i in seq_along(ARCH)) { a <- ARCH[[i]]; y <- AY[i]
     txt(27, y, a$name, size=7.4, face=2, hjust=0, colour=INK))) }
 
 pA <- ggplot() +
-  annotate("text", x=1.2, y=146.3, label="A", family=PUB_FONT, size=PT_PANEL_TAG/.pt, fontface=2, hjust=0) +
+  annotate("text", x=1, y=148, label="A", family=PUB_FONT, size=PT_PANEL_TAG/.pt, fontface=2, hjust=0) +
 
   # ===================== DERIVE =====================
   txt(93, 145, "Score each patient at each layer", size=10.5, face=2) +
@@ -163,7 +161,7 @@ pA <- ggplot() +
   txt(110, 38, "ICB", size=6.3, face=2, colour=INK) +
   txt(111, 20, "control", size=6.3, hjust=0.5, colour=INK) +
   annotate("text", x=85.3, y=26.5, label="response", angle=90,
-           family=PUB_FONT, size=fs(6.8)/.pt, colour=INK) +
+           family=PUB_FONT, size=6.8*FSCALE/.pt, colour=INK) +
   txt(90, 12.5, "low", size=6.8, colour=INK) + txt(117, 12.5, "high", size=6.8, colour=INK) +
   txt(103.5, 9.3, "layer score", size=7.4, face=2, hjust=0.5, colour=INK) +
   txt(69, 6.3, "layer × treatment model.", size=6.8, face=3, hjust=0, colour=INK) +
