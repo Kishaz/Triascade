@@ -29,7 +29,7 @@ stack_fig <- function(stems, name, W=FIG_W_DOUBLE, gap=3){
   png_dev <- if (requireNamespace("ragg", quietly=TRUE)) ragg::agg_png else png
   png_dev(paste0(OUT, name, ".png"), width=W*MM_TO_IN, height=H*MM_TO_IN, units="in", res=600, background="white")
   grid.newpage(); top <- H
-  for (i in seq_along(P)) { place(P[[i]], 0, top, W, hs[i], letters[i]); top <- top - hs[i] - gap }
+  for (i in seq_along(P)) { place(P[[i]], 0, top, W, hs[i], LETTERS[i]); top <- top - hs[i] - gap }
   invisible(dev.off())
   cat(sprintf("done - %s.png (%.0f x %.0f mm)\n", name, W, H))
 }

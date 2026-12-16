@@ -1,8 +1,8 @@
 # =============================================================================
 # Figure S2 (files FigS1 and FigS1_alt): co-expression structure of the 98-gene ICI panel.
-# Empirical co-expression of the panel genes in IMvigor210 (n=348).
-# Spearman gene-gene correlation; (a) positive co-expression network (igraph, edges
-# at r >= 0.40) and (b) correlation heatmap. Produced in two colorings:
+# Empirical co-expression of the panel genes in IMvigor210.
+# Spearman gene-gene correlation; (A) positive co-expression network (igraph, edges
+# at r >= 0.40) and (B) correlation heatmap. Produced in two colorings:
 #   ICI_SuppFig_coexpression : nodes colored by signed direction (activating / suppressive)
 #   FigS1                    : nodes colored by the 6 modules (M1-M6)
 # Expression resolves two coarse programs (immune-activating vs stromal /
@@ -35,7 +35,7 @@ thr <- 0.40; A <- C; A[A < thr] <- 0; diag(A) <- 0
 gr <- graph_from_adjacency_matrix(A, mode="undirected", weighted=TRUE)
 V(gr)$name <- asg$gene; V(gr)$dir <- asg$dir; V(gr)$module <- asg$module; V(gr)$deg <- degree(gr)
 ## Genes with no edge at r >= thr carry no network information and would stretch the layout.
-## They are dropped from panel a only (they remain in the heatmap, panel b) and are named in
+## They are dropped from panel A only (they remain in the heatmap, panel B) and are named in
 ## the figure legend.
 ISO <- V(gr)$name[V(gr)$deg == 0]; cat("no edge at r >=", thr, ":", ISO, "\n")
 gr <- induced_subgraph(gr, V(gr)$deg > 0)
@@ -99,13 +99,13 @@ build <- function(scheme){
     theme(plot.tag=element_text(size=PT_PANEL_TAG,face="bold",family=PUB_FONT,colour=INK,hjust=0,vjust=1),
           plot.tag.position=c(0.01, 0.99))
   leg <- make_leg(items, cmap, lcol)
-  top <- tg(pa, "a") + tg(pb, "b") + plot_layout(widths=c(1.05,1))
+  top <- tg(pa, "A") + tg(pb, "B") + plot_layout(widths=c(1.05,1))
   fig <- top / leg + plot_layout(heights=c(1, if(lcol==3) 0.12 else 0.08)) & theme(plot.margin=margin(2,2,2,2,"mm"))
   # Module coloring is the supplementary figure (Figure S2 uses the FigS1_alt layout below); the direction coloring is an alternative view
   save_fig(fig, nm, width_mm=174, height_mm=if(lcol==3) 104 else 100,
            dir=if(nm=="FigS1") "../results/figures/composite" else "../results/figures/panels")
   if (scheme == "module") {
-    ## Layout used for Figure S2 (saved as FigS1_alt; FigS1 above is the earlier layout). Panel b redrawn.
+    ## Layout used for Figure S2 (saved as FigS1_alt).
     # data-to-viz: Network/Numeric > several numeric, correlation matrix (98 x 98) ->
     #   heatmap / correlogram; kept the heatmap but ordered genes by average-linkage
     #   clustering WITHIN each module (module order unchanged), drew the lower triangle only
@@ -134,7 +134,7 @@ build <- function(scheme){
       coord_equal(clip="off") + theme_void() +
       theme(legend.title=element_text(size=PT_BASE-1,colour=INK,family=PUB_FONT),
             legend.text=element_text(size=PT_BASE-2,colour=INK,family=PUB_FONT), plot.margin=margin(1,1,1,4,"mm"))
-    top2 <- tg(pa, "a") + tg(pb2, "b") + plot_layout(widths=c(1.05,1))
+    top2 <- tg(pa, "A") + tg(pb2, "B") + plot_layout(widths=c(1.05,1))
     fig2 <- top2 / leg + plot_layout(heights=c(1, 0.12)) & theme(plot.margin=margin(2,2,2,2,"mm"))
     save_fig(fig2, "FigS1_alt", width_mm=174, height_mm=104, dir="../results/figures/composite")
   }

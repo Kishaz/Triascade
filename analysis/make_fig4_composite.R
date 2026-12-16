@@ -14,7 +14,7 @@ source("ici_theme.R"); .pt <- 2.845276
 CDIR <- "../results/figures/panels"
 
 ## =============================================================================
-## PANEL a — pooled-AUC ranking
+## PANEL A — pooled-AUC ranking
 ## =============================================================================
 POOL <- read.csv("../results/tables/ICI_benchmark_pooled_auc.csv", check.names=FALSE)
 K_COH <- if (min(POOL$k) == max(POOL$k)) as.character(POOL$k[1]) else sprintf("%d\u2013%d", min(POOL$k), max(POOL$k))   # cohorts pooled per biomarker
@@ -45,7 +45,7 @@ pa <- ggplot(POOL, aes(auc, biom)) +
 save_fig(pa, "Fig4a_ranking", width_mm=174, height_mm=51, dir=CDIR)
 
 ## =============================================================================
-## PANEL b — per-cohort AUC heatmap
+## PANEL B — per-cohort AUC heatmap
 ## =============================================================================
 PC <- read.csv("../results/tables/ICI_benchmark_per_cohort_auc.csv", check.names=FALSE)
 AUTHOR <- c(IMvigor210="IMvigor210", GSE78220="Hugo 2016", GSE91061="Riaz 2017",
@@ -88,13 +88,13 @@ pb <- ggplot(PC, aes(clab, biom, fill=auc)) +
 save_fig(pb, "Fig4b_heatmap", width_mm=174, height_mm=86, dir=CDIR)
 
 ## =============================================================================
-## PANEL c — added-value 2x2 grids, four markers in one row
+## PANEL C — added-value 2x2 grids, four markers in one row
 ## =============================================================================
 R <- readRDS("pancancer_validation.rds")
 WORKS <- c("IMvigor210","GSE78220","GSE91061","GSE126044","GSE135222",
            "Gide2019","Liu2019","Puch","Kim2018gas","Rose","ISPY2","GSE165252")
 MK <- c(GEP="T-cell-inflamed GEP", IFNG="IFN-γ signature",
-        CYT="Cytolytic activity", CD274="PD-L1 mRNA")   # (CD274) spelled out in panel b
+        CYT="Cytolytic activity", CD274="PD-L1 mRNA")   # (CD274) spelled out in panel B
 hi <- function(v) ifelse(v > median(v), "High", "Low")
 D <- do.call(rbind, lapply(WORKS, function(k){ s<-R[[k]]$scores
   data.frame(y=s$y, ICI=hi(s$integ_cohort),
@@ -153,6 +153,6 @@ MM <- 1/25.4
 png_dev <- if (requireNamespace("ragg", quietly=TRUE)) ragg::agg_png else png
 png_dev("../results/figures/composite/Fig4.png", width=W*MM, height=H*MM, units="in", res=300, background="white")
 grid.newpage()
-place(A, H, hA, "a"); place(B, H-hA-gap, hB, "b"); place(C, H-hA-hB-2*gap, hC, "c")
+place(A, H, hA, "A"); place(B, H-hA-gap, hB, "B"); place(C, H-hA-hB-2*gap, hC, "C")
 invisible(dev.off())
 cat(sprintf("done: Fig4.png  (%.0f x %.0f mm)\n", W, H))

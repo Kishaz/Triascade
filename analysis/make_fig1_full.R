@@ -1,4 +1,4 @@
-# Figure 1: (a) panel derivation, (b) modules -> 3 layers, (c) biological cascade
+# Figure 1: (A) panel derivation, (B) modules -> 3 layers, (C) biological cascade
 # drawn with Servier cell icons (Servier Medical Art, CC BY 4.0), on one canvas.
 # Input:  ICI_98_module_assignment.csv, data/prisma_counts.csv, assets/icons/*.png,
 #         ICI_review_signatures.csv (gene signatures from the systematic review)
@@ -15,7 +15,7 @@ VES_AR <- 2.87          # blood-vessel icon aspect (w/h)
 TEAL   <- "#1F7A72"     # checkpoint / exhaustion = ICB target (therapeutic hook)
 shiftY <- function(d,off){ for(cc in intersect(c("y","yend","ymin","ymax"),names(d))) d[[cc]]<-d[[cc]]+off; d }
 S_HDR<-7.6; S_GENE<-6.8; S_CELL<-7; S_FLOW<-7.2
-OFF2 <- 83   # vertical offset placing panels a/b above the cascade (panel c, native coords)
+OFF2 <- 83   # vertical offset placing panels A and B above the cascade (panel C, native coords)
 
 # ---- gene and module counts read from the module assignment; signature count from the core substrate ----
 asg <- read.csv("ICI_98_module_assignment.csv", stringsAsFactors=FALSE)
@@ -84,7 +84,7 @@ seg_ve<-data.frame(x=bus_x,y=min(exec_y),xend=bus_x,yend=max(exec_y))
 arr_e<-data.frame(x=bus_x,y=lay_cfg$cy[3],xend=box_xl,yend=lay_cfg$cy[3])
 for(nm in c("prov","prov_arr","mod","lay","layer_txt","sense_arr","seg_hi","seg_vi","arr_i","seg_he","seg_ve","arr_e")) assign(nm, shiftY(get(nm),OFF2))
 
-# scattered signaling dots in the Integration and Execution zones (panel c coords)
+# scattered signaling dots in the Integration and Execution zones (panel C coords)
 dots<-data.frame(x=c(80,84,100,105,92,99,   150,158,166,173,153),
                  y=c(50,62,61,51,46,43,      60,46,58,50,52))
 
@@ -159,9 +159,9 @@ p <- ggplot() +
   geom_rect(data=lay, aes(xmin=xmin,xmax=xmax,ymin=ymin,ymax=ymax, colour=layer), fill=pal_layer_fill[lay$layer], linewidth=1.1) +
   geom_text(data=layer_txt, aes(x=x,y=y,label=label), family=PUB_FONT, size=layer_txt$sz/.pt, colour=layer_txt$col, parse=TRUE) +
   ## tags
-  annotate("text", x=1,  y=OFF2+106, label="a", family=PUB_FONT, size=PT_PANEL_TAG/.pt, fontface=2, hjust=0) +
-  annotate("text", x=52, y=OFF2+106, label="b", family=PUB_FONT, size=PT_PANEL_TAG/.pt, fontface=2, hjust=0) +
-  annotate("text", x=1,  y=84,        label="c", family=PUB_FONT, size=PT_PANEL_TAG/.pt, fontface=2, hjust=0) +
+  annotate("text", x=1,  y=OFF2+106, label="A", family=PUB_FONT, size=PT_PANEL_TAG/.pt, fontface=2, hjust=0) +
+  annotate("text", x=52, y=OFF2+106, label="B", family=PUB_FONT, size=PT_PANEL_TAG/.pt, fontface=2, hjust=0) +
+  annotate("text", x=1,  y=84,        label="C", family=PUB_FONT, size=PT_PANEL_TAG/.pt, fontface=2, hjust=0) +
   coord_fixed(ratio=1, xlim=c(0,180), ylim=c(19,OFF2+108), expand=FALSE, clip="off") +
   theme_void() + theme(plot.background=element_rect(fill="white", colour=NA), plot.margin=margin(1,1,1,1,"mm"))
 

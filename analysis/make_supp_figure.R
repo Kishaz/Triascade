@@ -63,7 +63,7 @@ pA <- ggplot(dA, aes(cohort_median, locked, colour = Arm)) +
   annotate("text", x = min(dA$cohort_median), y = max(dA$locked),
            label = sprintf("Spearman = %.2f", sp_ispy2), hjust = 0, vjust = 1, size = 3.6, family = FONT) +
   labs(x = "Integration (cohort-median)", y = "Integration (locked, single-patient)",
-       colour = NULL, tag = "a") +
+       colour = NULL, tag = "A") +
   theme_classic(base_family = FONT, base_size = 11) +
   theme(legend.position = c(0.98, 0.04), legend.justification = c(1, 0),
         axis.text = element_text(colour = "black"), plot.tag = element_text(face = "bold"))
@@ -80,7 +80,7 @@ pB <- ggplot(dB, aes(Arm, pCR, fill = Integration)) +
             vjust = -0.4, size = 3.3, family = FONT) +
   scale_fill_manual(values = c("Integration low" = "#9E9E9E", "Integration high" = "#2E6FB0")) +
   scale_y_continuous(limits = c(0, 80), expand = expansion(mult = c(0, 0.02))) +
-  labs(x = NULL, y = "pCR rate (%)", fill = NULL, tag = "b") +
+  labs(x = NULL, y = "pCR rate (%)", fill = NULL, tag = "B") +
   theme_classic(base_family = FONT, base_size = 11) +
   theme(legend.position = c(0.02, 0.98), legend.justification = c(0, 1),
         axis.text = element_text(colour = "black"), plot.tag = element_text(face = "bold"))

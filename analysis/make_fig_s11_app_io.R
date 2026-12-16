@@ -5,13 +5,13 @@
 # is passed through the app's own code path, unchanged except for a transpose to the
 # app's gene-by-tumor layout:
 #   read_expr_file() -> score_uploaded() -> the app's table and plot builders.
-#   (a) the uploaded table (top-left corner: three panel genes, five tumors)
-#   (b) the upload checks the app reports (genes, panel coverage per layer, basis)
-#   (c) the downloadable score table (first rows)
-#   (d) patient report for one tumor: layer gauge and cascade tree (app plots)
-#   (e) cohort explorer: archetype mix and layer scores of every tumor (app plots)
-# Panels d and e are the app's own ggplot output, rendered at screen size and placed
-# as images, as a screenshot would be. Panels a to c are drawn here as editable text.
+#   (A) the uploaded table (top-left corner: three panel genes, five tumors)
+#   (B) the upload checks the app reports (genes, panel coverage per layer, basis)
+#   (C) the downloadable score table (first rows)
+#   (D) patient report for one tumor: layer gauge and cascade tree (app plots)
+#   (E) cohort explorer: archetype mix and layer scores of every tumor (app plots)
+# Panels D and E are the app's own ggplot output, rendered at screen size and placed
+# as images, as a screenshot would be. Panels A to C are drawn here as editable text.
 #
 # Input : analysis/data/paper_cohorts_nov2/expression/Rose_BLCA_GSE176307/
 #         GSE176307_BACI_log_trans_normalized_RNAseq.csv.gz; app/app.R, app/score_cohort.R,
@@ -69,8 +69,8 @@ text_table <- function(M, hjust, header = TRUE, bold_rows = integer(0), widths =
 }
 f2 <- function(v) sub("^-", "−", sprintf("%.2f", v))
 
-# data-to-viz: not a chart. Panels a-c are tables (few exact values to read, so a table is
-#   the right form); panels d-e reproduce the app's own plots unchanged, so their chart
+# data-to-viz: not a chart. Panels A to C are tables (few exact values to read, so a table is
+#   the right form); panels D and E reproduce the app's own plots unchanged, so their chart
 #   types are the app's (lollipop gauge, cascade tree, barplot, violin + points).
 
 # ---- a. uploaded table ----------------------------------------------------------
@@ -117,15 +117,15 @@ sub_lab <- function(txt) ggplot() + theme_void() + xlim(0, 1) + ylim(0, 1) +
   annotate("text", 0, 0.5, label = txt, hjust = 0, size = B9, family = FONT)
 
 # ---- layout ------------------------------------------------------------------------
-top <- (title_of("a", "Input: the uploaded expression table") / pa / pa_note + plot_layout(heights = c(0.5, 2.4, 0.5))) |
-       (title_of("b", "Upload checks reported by the app") / pb + plot_layout(heights = c(0.5, 2.9)))
+top <- (title_of("A", "Input: the uploaded expression table") / pa / pa_note + plot_layout(heights = c(0.5, 2.4, 0.5))) |
+       (title_of("B", "Upload checks reported by the app") / pb + plot_layout(heights = c(0.5, 2.9)))
 top <- top + plot_layout(widths = c(1.05, 1))
-mid <- title_of("c", "Output: score table") / pc / pc_note + plot_layout(heights = c(0.5, 2.7, 0.45))
-row_d <- title_of("d", sprintf("Patient report for one tumor (%s, called blocked)", out$sid)) /
+mid <- title_of("C", "Output: score table") / pc / pc_note + plot_layout(heights = c(0.5, 2.7, 0.45))
+row_d <- title_of("D", sprintf("Patient report for one tumor (%s, called blocked)", out$sid)) /
   ((sub_lab("layer scores") / pd1 + plot_layout(heights = c(0.15, 2))) |
    (sub_lab("cascade tree: genes to sub-modules to layers") / pd2 + plot_layout(heights = c(0.15, 2)))) +
   plot_layout(heights = c(0.3, 2.6))
-row_e <- title_of("e", sprintf("Cohort explorer for all %d tumors", nrow(sc))) /
+row_e <- title_of("E", sprintf("Cohort explorer for all %d tumors", nrow(sc))) /
   ((sub_lab("archetype mix") / pe1 + plot_layout(heights = c(0.15, 2))) |
    (sub_lab("layer scores of every tumor") / pe2 + plot_layout(heights = c(0.15, 2)))) +
   plot_layout(heights = c(0.3, 2.6))

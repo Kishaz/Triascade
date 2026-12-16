@@ -1,5 +1,5 @@
 # =============================================================================
-# Figure 2a: how the three layer scores are derived and applied.
+# Figure 2A: how the three layer scores are derived and applied.
 #   Top    : each panel gene is scored against its cohort median (cohort scheme) or
 #            ranked within the tumor (individual scheme), then combined per layer
 #            as up minus down genes.
@@ -111,7 +111,7 @@ for (i in seq_along(ARCH)) { a <- ARCH[[i]]; y <- AY[i]
     txt(27, y, a$name, size=7.4, face=2, hjust=0, colour=INK))) }
 
 pA <- ggplot() +
-  annotate("text", x=1, y=148, label="a", family=PUB_FONT, size=PT_PANEL_TAG/.pt, fontface=2, hjust=0) +
+  annotate("text", x=1, y=148, label="A", family=PUB_FONT, size=PT_PANEL_TAG/.pt, fontface=2, hjust=0) +
 
   # ===================== DERIVE =====================
   txt(93, 145, "Score each patient at each layer", size=10.5, face=2) +

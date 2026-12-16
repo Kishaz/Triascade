@@ -1,13 +1,13 @@
 # =============================================================================
 # Fig 5 - Integration and checkpoint-blockade benefit in randomized trials.
-#  (a) Randomized interaction, RATE view: pCR rate for Integration Low vs High
+#  (A) Randomized interaction, RATE view: pCR rate for Integration Low vs High
 #      within each arm of THREE randomized trials, reported SEPARATELY (the two
 #      I-SPY2 arms share a control population, so they are NOT pooled):
 #        I-SPY2 pembrolizumab | NeoTRIP atezolizumab | I-SPY2 durvalumab+olaparib.
-#  (b) Randomized interaction, CONTINUOUS view: fitted P(pCR) vs Integration in
+#  (B) Randomized interaction, CONTINUOUS view: fitted P(pCR) vs Integration in
 #      each arm, shown SEPARATELY per trial (not pooled). Per-trial Integration x
 #      arm interaction p (singscore).
-#  (c) Cross-class context: Integration single-patient (singscore) AUC by
+#  (C) Cross-class context: Integration single-patient (singscore) AUC by
 #      treatment class. Integration discriminates response across checkpoint
 #      classes (anti-PD-(L)1 and anti-CTLA-4) and is null in negative / resistant
 #      cohorts, consistent with ICB response rather than a PD-(L)1-specific signal.
@@ -34,7 +34,7 @@ cmp_lab   <- c("I-SPY2 (pembro vs pac)"="pembrolizumab vs paclitaxel",
                "I-SPY2 durva+olaparib (vs pac)"="durva + olaparib vs paclitaxel")
 IAint <- IA[IA$layer=="Integration", c("trial","interaction_p")]
 
-## ---- panel a: randomized interaction, rate view (3 trials) ------------------
+## ---- panel A: randomized interaction, rate view (3 trials) ------------------
 # data-to-viz: Num & Cat (rate per arm x Integration group, few groups) -> grouped
 #   bar with CIs; caveat: error bars shown, groups dodged.
 RT$trialf <- factor(trial_lab[RT$trial], levels=unname(trial_lab[trial_lv]))
@@ -73,7 +73,7 @@ pa <- ggplot(RT, aes(arm, pct, fill=integ)) +
         legend.text=element_text(size=PT_BASE-1, colour=INK),
         panel.spacing=unit(4,"mm"), plot.margin=margin(2,4,2,3,"mm"))
 
-## ---- panel b: randomized interaction, continuous view (per trial, NOT pooled)
+## ---- panel B: randomized interaction, continuous view (per trial, NOT pooled)
 # data-to-viz: binary outcome over a continuous predictor, 2 groups -> fitted
 #   logistic curves per group; caveat: CI ribbons shown, trials
 #   faceted separately so no cross-trial pooling is implied.
@@ -113,7 +113,7 @@ pb <- ggplot(curve, aes(Iz, p, colour=arm, fill=arm)) +
         legend.text=element_text(size=PT_BASE-1, colour=INK),
         panel.spacing=unit(4,"mm"), plot.margin=margin(2,4,2,3,"mm"))
 
-## ---- panel c: cross-class context gradient ---------------------------------
+## ---- panel C: cross-class context gradient ---------------------------------
 # data-to-viz: Num & Cat (one AUC + CI per cohort, grouped by class) -> dot-and-
 #   interval (forest) grouped by context; ordered within class; caveat: show CI.
 ctx_lv <- c("anti-PD-(L)1","anti-CTLA-4","negative / resistant")
@@ -146,9 +146,9 @@ pc <- ggplot(CC, aes(AUC, lab, colour=side)) +
 
 tag_th <- theme(plot.tag=element_text(size=PT_PANEL_TAG, face="bold", family=PUB_FONT,
                                       colour=INK, hjust=0, vjust=1))
-pa <- pa + labs(tag="a") + tag_th
-pb <- pb + labs(tag="b") + tag_th
-pc <- pc + labs(tag="c") + tag_th
+pa <- pa + labs(tag="A") + tag_th
+pb <- pb + labs(tag="B") + tag_th
+pc <- pc + labs(tag="C") + tag_th
 fig <- wrap_elements(full=pa) / wrap_elements(full=pb) / wrap_elements(full=pc) +
   plot_layout(heights=c(1, 1, 1.25)) & theme(plot.margin=margin(2,2,2,2,"mm"))
 

@@ -1,13 +1,13 @@
 # =============================================================================
-# Figure 7: per-patient cascade archetypes in IMvigor210 (n=348).
+# Figure 7: per-patient cascade archetypes in IMvigor210.
 # Each tumor is scored on the 3 layers; the weakest layer (floor, z < -0.5) is
 # its rate-limiting step and defines its archetype. Each floor is then
 # decomposed into the panel's signed sub-modules.
-#   (a) exemplar patients, one per archetype, S/I/E profile with the floor marked
-#   (b) floor decomposition: archetype x 5 signed sub-modules (median z)
-#   (c) archetype vs Mariathasan immune phenotype
-#   (d) TGF-beta/stroma signature by archetype
-#   (e) two subgroups of the Execution-impaired archetype
+#   (A) exemplar patients, one per archetype, S/I/E profile with the floor marked
+#   (B) floor decomposition: archetype x 5 signed sub-modules (median z)
+#   (C) archetype vs Mariathasan immune phenotype
+#   (D) TGF-beta/stroma signature by archetype
+#   (E) two subgroups of the Execution-impaired archetype
 # Input:  data/imvigor210/imvigor210_clean.rds, ICI_98gene_panel.csv
 # Output: results/figures/composite/Fig7 (PNG + editable SVG); supplementary
 #         tables in results/tables (threshold sensitivity, fig7b sub-modules,
@@ -47,7 +47,7 @@ ADISP <- c(cold="cold", blocked="blocked", `execution-impaired`="Execution-impai
 AWHY <- c(cold="immune-cold (sensing deficit)", blocked="access deficit / TGF-β stromal exclusion",
           `execution-impaired`="effector deficit", intact="inflamed yet resistant")
 
-## ---- panel a: exemplar patient per archetype -------------------------------
+## ---- panel A: exemplar patient per archetype -------------------------------
 # Representative exemplar: a non-responder whose floor is the named layer at a
 # typical (not extreme) depth, closest to the archetype's median S/I/E profile.
 # Floored archetypes require a floor in [-1.7, -0.5] (meets the -0.5 SD threshold,
@@ -84,7 +84,7 @@ pa <- ggplot(EA, aes(layer, z, fill=z>=0)) +
         strip.text=element_text(size=PT_BASE-0.5, face=2, colour=INK, lineheight=0.95),
         panel.spacing=unit(3,"mm"), plot.margin=margin(2,3,1,5,"mm"))
 
-## ---- panel b: floor decomposition (archetype x signed sub-modules) ---------
+## ---- panel B: floor decomposition (archetype x signed sub-modules) ---------
 SUBM <- list(`Sensory (+)`=PANEL$SENSORY, `Trafficking (+)`=PANEL$INTPOS,
              `Stroma/Treg (−)`=PANEL$INTNEG, `Effector (+)`=PANEL$EXECPOS,
              `Exhaustion (−)`=PANEL$EXECNEG)
@@ -109,7 +109,7 @@ pb <- ggplot(DM, aes(module, arch, fill=z)) +
         legend.title=element_text(size=PT_BASE-1, colour=INK),
         plot.margin=margin(2,3,2,2,"mm"))
 
-## ---- panel c: floor validates against the Mariathasan immune phenotype -----
+## ---- panel C: floor validates against the Mariathasan immune phenotype -----
 ph <- pd[["Immune phenotype"]]; keep <- !is.na(ph)
 PC <- as.data.frame(prop.table(table(arch[keep], ph[keep]), 1))
 names(PC) <- c("arch","phenotype","frac")
@@ -117,7 +117,7 @@ PC$arch <- factor(PC$arch, levels=levels(arch))
 PC$phenotype <- factor(PC$phenotype, levels=c("desert","excluded","inflamed"))
 chip <- chisq.test(table(arch[keep], ph[keep]))$p.value
 
-## ---- supplementary count tables for panels b and c ----------------------------
+## ---- supplementary count tables for panels B and C ----------------------------
 b7 <- as.data.frame(t(sapply(levels(arch), function(a) round(apply(SM[arch==a,,drop=FALSE],2,median),3))))
 b7 <- cbind(archetype=levels(arch), n=as.integer(table(arch)[levels(arch)]), b7)
 write.csv(b7, "../results/tables/ICI_SuppTable_fig7b_submodules.csv", row.names=FALSE)
@@ -142,7 +142,7 @@ pc <- ggplot(PC, aes(arch, frac, fill=phenotype)) +
         legend.position="top", legend.justification="left", legend.box.spacing=unit(1,"mm"),
         legend.text=element_text(size=PT_BASE-1, colour=INK), plot.margin=margin(2,2,2,2,"mm"))
 
-## ---- panel d: TGF-beta/stroma signature, an orthogonal marker of the blocked (Integration) floor
+## ---- panel D: TGF-beta/stroma signature, an orthogonal marker of the blocked (Integration) floor
 # Genes outside the 98-gene panel. Under cohort-median scoring the TGF-beta/stromal
 # program tracks the Integration layer inversely (r printed below), so it marks the
 # blocked (access-deficit) archetype, consistent with TGF-beta-linked T-cell exclusion
@@ -151,7 +151,7 @@ PG <- unique(toupper(unlist(PANEL)))
 tgfb_g <- setdiff(toupper(c("ACTA2","ACTG2","ADAM12","CNN1","COL4A1","COL5A1","COL5A2","COL6A3",
   "COMP","CTGF","FAP","FBN1","FN1","LRRC15","POSTN","PDGFRB","TAGLN","TGFB1","TGFBR2","VCAN",
   "THBS2","SPARC")), PG)
-# Supplementary Table 3: the signature genes actually scored (candidate list minus panel genes)
+# Table S18: the signature genes actually scored (candidate list minus panel genes)
 write.csv(data.frame(gene=tgfb_g, measured_in_IMvigor210=tgfb_g %in% rownames(E)),
           "../results/tables/ICI_SuppTable3_tgfb_stroma_signature.csv", row.names=FALSE)
 cat(sprintf("TGF-beta/stroma signature: %d genes after removing panel genes (%s)\n", length(tgfb_g),
@@ -177,7 +177,7 @@ pd_ <- ggplot(DD, aes(arch, tgfb, fill=arch=="blocked")) +
         axis.title.y=element_text(size=PT_AXIS_TITLE-0.5, colour=INK, margin=margin(r=1)),
         plot.margin=margin(2,3,2,6,"mm"))
 
-## ---- panel e: Execution-impaired archetype split into two subgroups ------------------
+## ---- panel E: Execution-impaired archetype split into two subgroups ------------------
 nk <- arch=="execution-impaired"
 effM <- SM[,"Effector (+)"]; exhM <- SM[,"Exhaustion (−)"]
 tex_g <- setdiff(c("LAYN","TNFRSF9","TOX","CXCL13"), PG); tex <- sub(tex_g)
@@ -207,8 +207,8 @@ pe <- ggplot(AGG, aes(feature, z, fill=flavour)) +
         legend.text=element_text(size=PT_BASE-1.5, colour=INK), plot.margin=margin(2,2,2,2,"mm"))
 
 tag_th <- theme(plot.tag=element_text(size=PT_PANEL_TAG, face="bold", family=PUB_FONT, colour=INK, hjust=0, vjust=1))
-pa <- pa + labs(tag="a") + tag_th; pb <- pb + labs(tag="b") + tag_th; pc <- pc + labs(tag="c") + tag_th
-pd_ <- pd_ + labs(tag="d") + tag_th; pe <- pe + labs(tag="e") + tag_th
+pa <- pa + labs(tag="A") + tag_th; pb <- pb + labs(tag="B") + tag_th; pc <- pc + labs(tag="C") + tag_th
+pd_ <- pd_ + labs(tag="D") + tag_th; pe <- pe + labs(tag="E") + tag_th
 row2 <- wrap_elements(full=pb) + wrap_elements(full=pc) + plot_layout(widths=c(1.5, 1))
 row3 <- wrap_elements(full=pd_) + wrap_elements(full=pe) + plot_layout(widths=c(1, 1.25))
 fig <- wrap_elements(full=pa) / row2 / row3 + plot_layout(heights=c(0.9, 1.15, 1.0)) &

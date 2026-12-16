@@ -65,7 +65,7 @@ meta <- function(d){
 per <- function(layer, scorer) do.call(rbind, lapply(WORKS, function(k)
   data.frame(key=k, t(auc_ci(k, layer, scorer)))))
 
-# ---- Supp Table 4: per-cohort + pooled, 3 layers, cohort-median (primary) ----
+# ---- Table S7: per-cohort + pooled, 3 layers, cohort-median (primary) ----
 f <- function(a, lo, hi) sprintf("%.2f [%.2f-%.2f]", a, lo, hi)
 P <- lapply(names(LAYERS), function(L) per(L, "cohort")); names(P) <- names(LAYERS)
 M <- lapply(P, meta)
@@ -87,7 +87,7 @@ T4 <- rbind(T4,
 rownames(T4) <- NULL
 write.csv(T4, "../results/tables/ICI_SuppTable4_pooled_layer_auc.csv", row.names=FALSE)
 
-# ---- Supp Table 11: DL vs REML + prediction interval (Integration, cohort-median) ----
+# ---- Table S8: DL vs REML + prediction interval (Integration, cohort-median) ----
 mi <- M$Integration
 T11 <- data.frame(model=c("DerSimonian-Laird (primary)","REML (sensitivity)"),
   scorer="cohort-median", k=mi$k,

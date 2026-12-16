@@ -13,7 +13,7 @@
 suppressPackageStartupMessages({ library(ggplot2); library(patchwork) })
 source("ici_theme.R"); .pt <- 2.845276
 
-# Singscore is the primary analysis (as in Figure 5). Panel a shows the interaction OR
+# Singscore is the primary analysis (as in Figure 5). Panel A shows the interaction OR
 #   rather than a P-value threshold, because the exploratory I-SPY2 interaction is not
 #   significant.
 S <- read.csv("../results/tables/stability_leavegeneout.csv", stringsAsFactors=FALSE)
@@ -24,7 +24,7 @@ S <- S[order(S$interaction_OR), ]
 S$dropped <- factor(S$dropped, levels=S$dropped)          # shared gene order (ascending OR)
 ng <- nrow(S)
 
-# Bold panel letters a/b and no in-figure titles; gene symbols italic.
+# Bold panel letters A and B and no in-figure titles; gene symbols italic.
 ytheme <- theme(axis.text.y=element_text(size=PT_BASE-3.5, colour=INK, face="italic"),
                 axis.text.x=element_text(size=PT_BASE-2, colour=INK),
                 axis.title.x=element_text(size=PT_AXIS_TITLE-1, colour=INK, margin=margin(t=2)),
@@ -65,7 +65,7 @@ pB <- ggplot(S, aes(AUC_pembro, dropped)) +
         axis.title.x=element_text(size=PT_AXIS_TITLE-1, colour=INK, margin=margin(t=2)),
         plot.margin=margin(3,4,3,2,"mm"))
 
-p <- pA + pB + plot_layout(widths=c(1.15, 1)) + plot_annotation(tag_levels="a") &
+p <- pA + pB + plot_layout(widths=c(1.15, 1)) + plot_annotation(tag_levels="A") &
   theme(plot.tag=element_text(size=PT_PANEL_TAG, face="bold", family=PUB_FONT, colour=INK))
 save_fig(p, "FigS7", width_mm=174, height_mm=190, dir="../results/figures/panels")
 cat(sprintf("done - FigS7: %d genes, interaction OR %.2f-%.2f (full %.2f, P %.3f), AUC %.3f-%.3f (full %.3f)\n",

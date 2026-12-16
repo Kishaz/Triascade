@@ -8,8 +8,8 @@
 # 2x2: one intact responder (no floor) and three floored non-responders
 # (cold / blocked / Execution-impaired). All 98 gene dots shown; 20 marker genes
 # labeled. Genes are grouped by sub-module.
-# This figure is not part of the current supplementary set (Supplementary Fig 3 is
-# drawn by make_supp_concordance.R); output goes to results/figures/composite/retired/.
+# This figure is not used in the paper (Figure S3 is drawn by make_supp_concordance.R).
+# Output goes to results/figures/composite/retired/.
 # Input:  data/imvigor210/imvigor210_clean.rds, ICI_98gene_panel.csv
 # Run from analysis/: Rscript make_supp_scoring_flow.R
 # =============================================================================
@@ -119,7 +119,7 @@ leg <- ggplot() + xlim(0,10) + ylim(0.6,2.4) + theme_void() +
   theme(plot.margin=margin(1,2,1,2,"mm"))
 
 tag_th <- theme(plot.tag=element_text(size=PT_PANEL_TAG, face="bold", family=PUB_FONT, colour=INK, hjust=0, vjust=1))
-pR<-pR+labs(tag="a")+tag_th; pC<-pC+labs(tag="b")+tag_th; pB<-pB+labs(tag="c")+tag_th; pK<-pK+labs(tag="d")+tag_th
+pR<-pR+labs(tag="A")+tag_th; pC<-pC+labs(tag="B")+tag_th; pB<-pB+labs(tag="C")+tag_th; pK<-pK+labs(tag="D")+tag_th
 grid <- (wrap_elements(full=pR) + wrap_elements(full=pC)) / (wrap_elements(full=pB) + wrap_elements(full=pK))
 fig  <- grid / leg + plot_layout(heights=c(1,1,0.14)) & theme(plot.margin=margin(1,1,1,1,"mm"))
 save_fig(fig, "FigS3_cascade_tree_cohortmedian", width_mm=174, height_mm=224, dir="../results/figures/composite/retired")

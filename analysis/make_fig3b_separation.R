@@ -1,5 +1,5 @@
 # =============================================================================
-# Figure 3c and Figure S6: separation of responders (R) from nonresponders (NR)
+# Figure 3C and Figure S6: separation of responders (R) from nonresponders (NR)
 # by the cohort-median layer score. Per cohort, the score (z-scored within cohort)
 # for R vs NR, shown as dodged patient-level violins, points and medians. Cohorts
 # are grouped: anti-PD-(L)1 validation | anti-CTLA-4 | negative or resistant.
@@ -58,7 +58,7 @@ build <- function(layer, score_col, tag, outname, outdir="../results/figures/pan
   ## without cohort labels underneath, the bands stop just below the data (no empty strip);
   ## supplementary panels (save=FALSE) use true minus signs on the y axis
   ylo <- if (labels) yband[1] else -3.45
-  blo <- if (is.null(band_lo)) ylo else band_lo   # band bottom; Fig 3c and Figure S6 stop it at the y-axis end
+  blo <- if (is.null(band_lo)) ylo else band_lo   # band bottom; Figure 3C and Figure S6 stop it at the y-axis end
   tl  <- function(t) if (save) t else sub("^-", "\u2212", t)
   set.seed(7)
   ## long per-patient frame, z-scored within cohort (this layer's score)
@@ -123,17 +123,17 @@ build <- function(layer, score_col, tag, outname, outdir="../results/figures/pan
   cat(sprintf("  %s -> %s/%s\n", layer, basename(outdir), outname))
 }
 
-## Integration: Fig 3c panel. Sensory and Execution: the same plot as a supplementary figure.
+## Integration: Figure 3C panel. Sensory and Execution: the same plot as a supplementary figure.
 build("Integration","integ_cohort","c","Fig3c_separation", band_lo=-3.1)   # bands end at the y-axis bottom, as in Figure S6
 
-## Supplementary figure (numbered Figure S6): Sensory (a) above Execution (b), one figure.
-## Same chart as Fig 3c for the other two layers, so no new chart choice. The cohort labels are
+## Supplementary figure (numbered Figure S6): Sensory (A) above Execution (B), one figure.
+## Same chart as Figure 3C for the other two layers, so no new chart choice. The cohort labels are
 ## shared at the bottom and the responder key sits on top, so the pair fits one page (234 mm).
 suppressPackageStartupMessages(library(patchwork))
 ps <- build("Sensory",   "sens_cohort", "a", NULL, labels=FALSE, legend=TRUE,  save=FALSE, band_lo=-3.1)
 pe <- build("Execution", "exec_cohort", "b", NULL, labels=TRUE,  legend=FALSE, save=FALSE, band_lo=-3.1)
 hs <- c((yLEG+0.4) - (-3.45-0.1), (yHEAD+0.15) - (-9.8))   # y range of each panel
-figS <- ps / pe + plot_layout(heights=hs) + plot_annotation(tag_levels="a") &
+figS <- ps / pe + plot_layout(heights=hs) + plot_annotation(tag_levels="A") &
   theme(plot.tag=element_text(face="bold", size=PT_PANEL_TAG, family=PUB_FONT, colour=INK),
         plot.tag.position=c(0.005, 0.99))
 save_fig(figS, "FigS5", width_mm=174, height_mm=round(FIG_H_MAX * sum(hs) / ((yLEG+0.4)-(-4.3) + (yHEAD+0.15)+9.8)), dir="../results/figures/composite")

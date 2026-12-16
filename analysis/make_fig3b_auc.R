@@ -22,11 +22,11 @@ CTLA4 <- c("VanAllen2015"); NULLB <- c("PRINCE","Braun")   # GSE165252 (PERFECT)
 DISP <- c(IMvigor210="IMvigor210", GSE78220="Hugo 2016", GSE91061="Riaz 2017",
           GSE126044="Cho 2020", GSE135222="Jung 2019", Gide2019="Gide 2019",
           Liu2019="Liu 2019", Puch="PUCH 2021", Kim2018gas="Kim 2018", Rose="Rose 2021",
-          ISPY2="I-SPY2",                                   # same names as Fig 3c and Fig 5c
+          ISPY2="I-SPY2",                                   # same names as Figures 3C and 5C
           VanAllen2015="Van Allen 2015", GSE165252="PERFECT",
           PRINCE="PRINCE", Braun="Braun 2020")
 
-# cancer labels written out, same as Fig 3c and Fig 4b
+# cancer labels written out, same as Figures 3C and 4B
 CANC <- c(melanoma="Melanoma", urothelial="Urothelial", NSCLC="NSCLC", gastric="Gastric",
           breast="Breast", EAC="Esophageal", pancreatic="Pancreatic", ccRCC="Renal")
 row_of <- function(k){ x<-R[[k]]; ci<-x$int_ci

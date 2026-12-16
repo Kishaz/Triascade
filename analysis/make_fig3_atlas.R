@@ -1,5 +1,5 @@
 # =============================================================================
-# Figure 3b: anatomical atlas of the cancer types in the study.
+# Figure 3B: anatomical atlas of the cancer types in the study.
 # Two human figures (male and female) with organs that can develop cancer placed
 # at their anatomical sites, each tagged with a numbered badge. Shared organs carry
 # the same number on both figures; sex-specific organs have their own numbers.

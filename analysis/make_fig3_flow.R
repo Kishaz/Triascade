@@ -1,5 +1,5 @@
 # =============================================================================
-# Figure 3a: "from a single transcriptome to a response prediction."
+# Figure 3A: "from a single transcriptome to a response prediction."
 # A generic flow schematic paired with the pooled validation data. The randomized
 # interaction is shown in Fig 5 and the archetype breakdown in Fig 7.
 #   left  : transcriptome -> rank genes in own transcriptome (singscore) -> S/I/E layer scores ->

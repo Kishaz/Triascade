@@ -17,7 +17,7 @@ source("ici_locked_reference.R"); PANEL <- load_panel("ICI_98gene_panel.csv")
 OUT <- "../results/tables"; dir.create(OUT, showWarnings=FALSE, recursive=TRUE)
 z <- function(v) scale(v)[,1]
 auc1 <- function(y,s) tryCatch(as.numeric(auc(y,s,quiet=TRUE,direction="<")), error=function(e) NA_real_)
-# interaction OR per SD of the within-trial z score, Wald 95% CI (Supp Table 6)
+# interaction OR per SD of the within-trial z score, Wald 95% CI (Table S14)
 int_or <- function(sc,y,arm){ f<-glm(y~z(sc)*arm,binomial); e<-coef(f)[["z(sc):armicb"]]
   se<-sqrt(diag(vcov(f)))[["z(sc):armicb"]]; exp(c(e, e-1.96*se, e+1.96*se)) }
 int_p <- function(sc,y,arm) anova(glm(y~z(sc)+arm,binomial), glm(y~z(sc)*arm,binomial), test="LRT")[2,"Pr(>Chi)"]

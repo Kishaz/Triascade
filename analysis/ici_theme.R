@@ -92,7 +92,7 @@ save_fig <- function(p, name, width_mm = FIG_W_DOUBLE, height_mm = 100,
 }
 
 #' P value as a plotmath string (use with parse = TRUE): italic P and x10^n notation,
-#' so figures match the legends (e.g. P = 1.9 x 10^-15). `prefix` is plain text placed before P.
+#' so figures match the legends (e.g. P = 2.4 x 10^-6). `prefix` is plain text placed before P.
 p_lab <- function(p, digits = 2, prefix = NULL) {
   pre <- if (is.null(prefix)) "" else sprintf('"%s"~', prefix)
   if (p >= 0.001) return(sprintf('%sitalic(P)~"="~"%s"', pre, formatC(signif(p, digits), format = "fg", digits = digits, flag = "#")))

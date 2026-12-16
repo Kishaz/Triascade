@@ -1,5 +1,5 @@
 # =============================================================================
-# Figure 3e: three-stage alluvial plot, cancer type -> archetype -> ICB response,
+# Figure 3E: three-stage alluvial plot, cancer type -> archetype -> ICB response,
 # for the 12 validation cohorts pooled by cancer type. Ribbons are colored by archetype.
 # Archetype (cohort-level call, as in Figure 7 and the Methods): cohort-median layer
 #   scores standardized within the cohort; immune-intact if the lowest standardized layer
@@ -82,7 +82,7 @@ p <- ggplot(alc, aes(y=n, axis1=Cancer, axis2=Archetype, axis3=Response)) +
         plot.background=element_rect(fill="white", colour=NA))
 
 dir.create("../results/figures/panels", showWarnings=FALSE, recursive=TRUE)
-# Height matched to panel c in the Fig 3 composite (c: 146 mm wide, saved 174 x 157 mm;
+# Height matched to panel C in the Figure 3 composite (C: 146 mm wide, saved 174 x 157 mm;
 # e: shown 84 mm wide), so e fills the row instead of leaving blank space under it.
 w <- 140*MM_TO_IN; h <- 140*(146*157/174)/84*MM_TO_IN
 ggsave("../results/figures/panels/Fig3e_alluvial.png", p, width=w, height=h, dpi=600,
@@ -91,11 +91,10 @@ ggsave("../results/figures/panels/Fig3e_alluvial.svg", p, width=w, height=h,
        device=if(requireNamespace("svglite",quietly=TRUE)) svglite::svglite else "svg")
 if(file.exists("svg_join_text.py")) system("python3 svg_join_text.py ../results/figures/panels/Fig3e_alluvial.svg", ignore.stdout=TRUE, ignore.stderr=TRUE)
 
-## ---- the same alluvial in the style of the hand-edited Fig 3 master ----------
-# (results/figures/composite/edits/retired/Fig3_edits_stale.svg, panel e): same data
-# and colors as above; large bold stage titles set vertically above the strata,
+## ---- the same alluvial in the style of the Figure 3 composite ----------------
+# Same data and colors as above; large bold stage titles set vertically above the strata,
 # wider stage spacing, lowercase archetype labels (as in the text), horizontal labels on the small cancer
-# strata, text sizes as measured on that panel. Drawn at its size (87 x 118 mm).
+# strata. Drawn at its size (87 x 118 mm).
 # data-to-viz: Categoric > several categorical variables, nested flows -> sankey /
 # alluvial / treemap / grouped bars; alluvial kept (cancer -> archetype -> response
 # is a flow); caveat checked: ribbon widths are counts, ordered by response rate.

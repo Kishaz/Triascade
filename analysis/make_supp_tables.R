@@ -4,7 +4,7 @@
 # Output: results/tables/ICI_SuppTable_layer_auc_by_cohort.csv, with per cohort
 #         the cohort-median (primary) and singscore AUC for all three layers
 #         (Sensory / Integration / Execution) and the cohort-median Integration
-#         DeLong 95% CI. Source table for Fig 3b and the Sensory/Execution
+#         DeLong 95% CI. Source table for Figure 3B and the Sensory/Execution
 #         supplementary separation figures.
 # Run from analysis/: Rscript make_supp_tables.R
 # =============================================================================

@@ -1,9 +1,9 @@
 # =============================================================================
 # Figure S8 (file FigS10): independent individual-level test in
 # SU2C-MARK NSCLC (Ravi et al., Nat Genet 2023; public Zenodo TPM; run_su2c_mark_validation.R).
-#   (a) per-patient rate at which the cohort-median Integration call flips when the
+#   (A) per-patient rate at which the cohort-median Integration call flips when the
 #       patient is re-scored inside random 20-patient cohorts (singscore: 0 by design)
-#   (b) AUC with DeLong 95% CI, all patients, for the three ICI layers under both scorers
+#   (B) AUC with DeLong 95% CI, all patients, for the three ICI layers under both scorers
 #       and the four established biomarkers. The monotherapy subset, the paired DeLong
 #       tests and the 12-cohort prediction interval are in Table S13 and the text.
 # Every number is read from the result tables.
@@ -23,7 +23,7 @@ stopifnot(IV[method == "singscore", max_abs_diff_alone_vs_batch] == 0, nrow(A) =
 pct_any <- IV[grepl("cohort_median", method), pct_patients_flipping_in_any_subset]
 mean_fr <- IV[grepl("cohort_median", method), mean_call_flip_rate]
 
-# data-to-viz: Numeric > one variable (per-patient flip rate, n = 123, discrete steps of 1/50)
+# data-to-viz: Numeric > one variable (per-patient flip rate, discrete steps of 1/50)
 #   -> histogram / density; chose histogram (many exact zeros, which a density would smear);
 #   caveat: bin width matched to the data step (0.04 = 2 of 50 draws).
 pa <- ggplot(FL, aes(cm_call_flip_rate)) +
@@ -54,12 +54,12 @@ pb <- ggplot(A, aes(auc, lab, colour = method == "comparator")) +
         strip.placement = "outside", strip.background = element_blank(), panel.spacing.y = unit(2.5, "mm"),
         plot.margin = margin(2, 4, 2, 1, "mm"))
 
-# panel order follows the text: the call flips (a) are cited before the AUCs (b).
+# panel order follows the text: the call flips (A) are cited before the AUCs (B).
 # Each panel keeps its own geometry (aligning a faceted forest with a histogram pushed
 # a's axis away from its bars); letters added per panel, top-left.
 tg <- function(p, l) wrap_elements(full = p) + labs(tag = l) +
   theme(plot.tag = element_text(face = "bold", size = PT_PANEL_TAG, family = PUB_FONT, colour = INK),
         plot.tag.position = c(0.01, 0.99))
-fig <- tg(pa, "a") + tg(pb, "b") + plot_layout(widths = c(1, 1.45))
+fig <- tg(pa, "A") + tg(pb, "B") + plot_layout(widths = c(1, 1.45))
 save_fig(fig, "FigS10", width_mm = 174, height_mm = 95, dir = "../results/figures/composite")
 cat(sprintf("done: n=%d (R %d); flips any %.1f%%, mean %.3f\n", n_all, r_all, pct_any, mean_fr))

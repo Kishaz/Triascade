@@ -1,6 +1,6 @@
 # =====================================================================
 # Real-data test of locked-reference single-patient scoring.
-# Cohort: GSE78220 (Hugo et al.), melanoma, anti-PD-1, n=28 (public GEO).
+# Cohort: GSE78220 (Hugo et al.), melanoma, anti-PD-1 (public GEO).
 #
 # Leave-one-out locked scoring: for each patient, the reference is fitted
 # on the other 27 patients and that patient is scored alone, so no patient

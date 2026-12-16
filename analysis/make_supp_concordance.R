@@ -4,8 +4,8 @@
 # use reference-free singscore. This figure tests whether the two agree across the
 # 12 validation cohorts, so that cohort-level findings carry over to the
 # single-patient score.
-#   (a) per-patient Integration: cohort-median z vs singscore z (pooled, within-cohort z)
-#   (b) per-cohort Pearson r (ordered), with the median r
+#   (A) per-patient Integration: cohort-median z vs singscore z (pooled, within-cohort z)
+#   (B) per-cohort Pearson r (ordered), with the median r
 # Input : pancancer_validation.rds, ici_theme.R
 # Output: results/figures/composite/FigS3 via save_fig() (PNG + editable SVG).
 # Run   : from analysis/, Rscript make_supp_concordance.R
@@ -29,7 +29,7 @@ PC <- do.call(rbind, lapply(WORKS, function(k){ s <- R[[k]]$scores
              agree=mean((s$integ_cohort>=median(s$integ_cohort))==(s$integ_ss>=median(s$integ_ss)))) }))
 DISP <- c(IMvigor210="IMvigor210", GSE78220="Hugo 2016", GSE91061="Riaz 2017", GSE126044="Cho 2020",
   GSE135222="Jung 2019", Gide2019="Gide 2019", Liu2019="Liu 2019", Puch="PUCH 2021", Kim2018gas="Kim 2018",
-  Rose="Rose 2021", ISPY2="I-SPY2", GSE165252="PERFECT")          # same display names as Fig 3c
+  Rose="Rose 2021", ISPY2="I-SPY2", GSE165252="PERFECT")          # same display names as Figure 3C
 ## cancer type in front of the study, as in Figure S5 and Figure S6
 CANC <- c(melanoma="Melanoma", urothelial="Urothelial", NSCLC="NSCLC", gastric="Gastric",
           breast="Breast", EAC="Esophageal", pancreatic="Pancreatic", ccRCC="Renal")
@@ -39,7 +39,7 @@ minus <- function(b) sub("^-", "\u2212", format(b, trim=TRUE))   # true minus si
 PC <- PC[order(PC$r), ]; PC$coh <- factor(PC$coh, levels=PC$coh)
 med_r <- median(PC$r)
 
-# data-to-viz: Numeric > two numeric variables, many observations (n=800) ->
+# data-to-viz: Numeric > two numeric variables, many observations ->
 #   scatter / 2D-density / hexbin; chose scatter with low alpha + identity line
 #   (direct read of agreement); caveat: overplotting -> alpha 0.25, small points.
 pa <- ggplot(D, aes(cm, ss)) +
@@ -49,7 +49,7 @@ pa <- ggplot(D, aes(cm, ss)) +
            label=sprintf("r = %.2f  (n = %d)", r_all, nrow(D)),
            family=PUB_FONT, size=PT_ANNOT/.pt, colour=INK) +
   scale_x_continuous(labels=minus) + scale_y_continuous(labels=minus) +
-  labs(x="Integration, cohort-median (z)", y="Integration, singscore (z)", tag="a") +
+  labs(x="Integration, cohort-median (z)", y="Integration, singscore (z)", tag="A") +
   coord_equal() + theme_publication(grid="none")
 
 # data-to-viz: Num & Cat > one numeric per group (12 cohorts) -> lollipop / bar;
@@ -63,7 +63,7 @@ pb <- ggplot(PC, aes(r, coh)) +
            family=PUB_FONT, size=PT_ANNOT/.pt, colour=INK, hjust=1.05, vjust=0) +
   scale_x_continuous("Per-cohort Pearson r", limits=c(0,1), breaks=seq(0,1,0.25)) +
   scale_y_discrete(expand=expansion(add=c(0.6, 1.2))) +
-  labs(y=NULL, tag="b") + theme_publication(grid="none")
+  labs(y=NULL, tag="B") + theme_publication(grid="none")
 
 fig <- pa + pb + plot_layout(widths=c(1, 1.1)) &
   theme(plot.tag=element_text(face="bold", size=PT_PANEL_TAG, family=PUB_FONT, colour=INK))
@@ -72,7 +72,7 @@ cat(sprintf("done: pooled r=%.3f (n=%d); per-cohort r median=%.2f range %.2f-%.2
             r_all, nrow(D), med_r, min(PC$r), max(PC$r), 100*median(PC$agree)))
 
 # =============================================================================
-# Layout used for Figure S3 (saved as FigS3_alt; FigS3 above is the earlier layout)
+# Layout used for Figure S3 (saved as FigS3_alt)
 # =============================================================================
 PC2 <- do.call(rbind, lapply(WORKS, function(k){ s <- R[[k]]$scores; n <- nrow(s)
   r <- cor(s$integ_cohort, s$integ_ss); zr <- atanh(r); se <- 1/sqrt(n - 3)
@@ -96,7 +96,7 @@ pa2 <- ggplot(D, aes(cm, ss)) +
            label=sprintf("r = %.2f\nn = %d", r_all, nrow(D)),   # call agreement goes in the legend (console line below)
            family=PUB_FONT, size=PT_ANNOT/.pt, colour=INK) +
   scale_x_continuous(labels=minus, breaks=-3:3) + scale_y_continuous(labels=minus, breaks=-3:4) +
-  labs(x="Integration, cohort-median (z)", y="Integration, singscore (z)", tag="a") +
+  labs(x="Integration, cohort-median (z)", y="Integration, singscore (z)", tag="A") +
   coord_equal() + theme_publication(grid="none")
 
 # data-to-viz: Num & Cat > one value per group (12 cohorts) -> lollipop / barplot /
@@ -114,7 +114,7 @@ pb2 <- ggplot(PC2, aes(r, lab)) +
   scale_x_continuous("Per-cohort Pearson r (95% CI)", breaks=seq(0.2, 1, 0.2)) +
   scale_y_discrete(expand=expansion(add=c(0.6, 1.3))) +
   coord_cartesian(xlim=xr, clip="off") +
-  labs(y=NULL, tag="b") + theme_publication(grid="none") +
+  labs(y=NULL, tag="B") + theme_publication(grid="none") +
   theme(plot.margin=margin(2, 4, 2, 2, "mm"))
 
 fig2 <- pa2 + pb2 + plot_layout(widths=c(1, 1)) &

@@ -1,5 +1,5 @@
 # =============================================================================
-# Figure 2: panel a overview (left) and panel b scoring routes (right), drawn on
+# Figure 2: panel A overview (left) and panel B scoring routes (right), drawn on
 # one shared canvas so the coordinate scale is identical in both panels.
 #   a occupies local x 0-186 (sourced from make_fig2A_overview.R).
 #   b occupies local x OFF..OFF+88: route 1 cohort-median (top), route 2
@@ -12,10 +12,10 @@
 FIG2_NOSAVE <- TRUE                     # source 2A for pA without re-saving it
 source("make_fig2A_overview.R")         # -> pA, and helpers txt()/rect()/col/.pt ...
 
-OFF <- 188                              # x-offset of the panel b column
+OFF <- 188                              # x-offset of the panel B column
 tb  <- function(x, y, ...) txt(x + OFF, y, ...)
 
-# ---- geometry: two scoring routes in the panel b column, converging to S/I/E ------
+# ---- geometry: two scoring routes in the panel B column, converging to S/I/E ------
 # Route 1 (top): cohort-level binary cohort-median. Route 2 (bottom): single-patient singscore.
 axy  <- 72                                  # route-2 singscore rank number-line y
 bgx  <- seq(14,70,by=3) + OFF               # faint whole-transcriptome genes (route 2)
@@ -29,7 +29,7 @@ U_def <- "U(G)==frac(bar(r)[G]-r[lo], r[hi]-r[lo]) - frac(1,2)"
 
 b2 <- list(
   # panel tag + panel title
-  annotate("text", x = OFF, y = 146, label = "b", family = PUB_FONT, size = PT_PANEL_TAG/.pt, fontface = 2, hjust = 0),
+  annotate("text", x = OFF, y = 146, label = "B", family = PUB_FONT, size = PT_PANEL_TAG/.pt, fontface = 2, hjust = 0),
   tb(45, 146, "Two scoring routes, three layer scores", size = 9.4, face = 2),
 
   # ========== ROUTE 1 : cohort-level binary cohort-median ==========

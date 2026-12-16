@@ -1,11 +1,11 @@
 # =============================================================================
 # Figure 6: Sensory, Integration and Execution form a coordinated immune program
 # (12 pooled anti-PD-(L)1 cohorts, cohort-median layer scores z-scored within cohort).
-#   (a) Coordination: pairwise correlation of the three layers, with a linear trend.
-#   (b) Layer states: observed counts of the eight high/low S/I/E states against the
+#   (A) Coordination: pairwise correlation of the three layers, with a linear trend.
+#   (B) Layer states: observed counts of the eight high/low S/I/E states against the
 #       counts expected under independence of the layers within each cohort
 #       (chi-squared goodness of fit, standardized residuals).
-#   (c) Cascade completion: ICB response rate by the number of high layers, with
+#   (C) Cascade completion: ICB response rate by the number of high layers, with
 #       Wilson 95% CIs and a logistic trend test.
 # Input  : pancancer_validation.rds, ici_theme.R
 # Outputs: results/tables/ICI_cascade_{dissociability,patterns,completion}.csv,
@@ -21,7 +21,7 @@ R <- readRDS("pancancer_validation.rds")
 WORKS <- c("IMvigor210","GSE78220","GSE91061","GSE126044","GSE135222",
            "Gide2019","Liu2019","Puch","Kim2018gas","Rose","ISPY2","GSE165252")
 OUT <- "../results/tables"; dir.create(OUT, showWarnings=FALSE, recursive=TRUE)
-# Fig 6b grouping: "concordance" (all-high / all-low vs mixed) or "cascade"
+# Figure 6B grouping: "concordance" (all-high / all-low vs mixed) or "cascade"
 # (forward-concordant states vs the rest).
 FIG6B_GROUPING <- Sys.getenv("FIG6B_GROUPING", "concordance")
 PROP_DIR <- Sys.getenv("FIG6_PROPOSAL_DIR", "")
@@ -34,7 +34,7 @@ D <- do.call(rbind, lapply(WORKS, function(k){ s<-R[[k]]$scores
 hib <- function(v) as.integer(v > median(v))
 D$Sb<-ave(D$S,D$coh,FUN=hib); D$Ib<-ave(D$I,D$coh,FUN=hib); D$Xb<-ave(D$X,D$coh,FUN=hib)
 
-## ---- (a) dissociability ----------------------------------------------------
+## ---- (A) dissociability ----------------------------------------------------
 rr <- c(`Sensory vs Integration`=cor(D$S,D$I), `Sensory vs Execution`=cor(D$S,D$X),
         `Integration vs Execution`=cor(D$I,D$X))
 indep <- 100*(1 - mean(rr^2))
@@ -59,7 +59,7 @@ pa <- ggplot(PA, aes(x,y)) +
         strip.text=element_text(size=PT_BASE-0.5, face=2, colour=INK),
         panel.spacing=unit(3,"mm"), plot.margin=margin(2,3,1,2,"mm"))
 
-## ---- (b) layer states, observed vs expected ---------------------------------
+## ---- (B) layer states, observed vs expected ---------------------------------
 valid <- c("000","100","110","111")
 pat <- paste0(D$Sb,D$Ib,D$Xb)
 lv  <- c("000","100","110","111","010","001","011","101")
@@ -107,7 +107,7 @@ pb <- ggplot(PB, aes(pattern, observed, fill=type)) +
         legend.spacing.y=unit(0,"mm"), legend.key.spacing.y=unit(0.6,"mm"), legend.margin=margin(0,0,0,0), legend.box.spacing=unit(0.5,"mm"),
         legend.text=element_text(size=PT_BASE-1.5, colour=INK), plot.margin=margin(2,3,2,2,"mm"))
 
-## ---- (c) cascade completion dose-response ----------------------------------
+## ---- (C) cascade completion dose-response ----------------------------------
 wilson <- function(k,n){ zc<-1.96; p<-k/n; d<-1+zc^2/n
   c(100*((p+zc^2/(2*n))/d - zc*sqrt(p*(1-p)/n+zc^2/(4*n^2))/d),
     100*((p+zc^2/(2*n))/d + zc*sqrt(p*(1-p)/n+zc^2/(4*n^2))/d)) }
@@ -131,7 +131,7 @@ pc <- ggplot(PC, aes(factor(nhigh), pct, fill=nhigh)) +
         axis.title=element_text(size=PT_AXIS_TITLE-0.5, colour=INK), plot.margin=margin(2,2,2,2,"mm"))
 
 tag_th <- theme(plot.tag=element_text(size=PT_PANEL_TAG, face="bold", family=PUB_FONT, colour=INK, hjust=0, vjust=1))
-pa<-pa+labs(tag="a")+tag_th; pb<-pb+labs(tag="b")+tag_th; pc<-pc+labs(tag="c")+tag_th
+pa<-pa+labs(tag="A")+tag_th; pb<-pb+labs(tag="B")+tag_th; pc<-pc+labs(tag="C")+tag_th
 fig <- wrap_elements(full=pa) / (wrap_elements(full=pb) + wrap_elements(full=pc) + plot_layout(widths=c(1.25,1))) +
   plot_layout(heights=c(1, 1.1)) & theme(plot.margin=margin(2,2,2,2,"mm"))
 save_fig(fig, if (nzchar(PROP_DIR)) "Fig6_proposed" else "Fig6", width_mm=174, height_mm=135,
