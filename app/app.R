@@ -134,9 +134,11 @@ build_gauge <- function(p, lay = DEF$lay){
     geom_text(aes(x=lx, label=sprintf("%+.1f", z), hjust=hj), colour="black", fontface=2, size=3.6)
   if (nrow(fl)) {                                      # floor marker: a true 5-point star drawn as a polygon
     fx <- fl$z[1]; fy <- as.integer(fl$layer)[1]       # (font-independent, so it renders in webR too)
-    aa <- (90 + seq(0, 324, by=36)) * pi/180; rr <- rep(c(1, 0.4), 5)
-    pl <- pl + annotate("polygon", x = fx + 0.052*rr*cos(aa), y = fy + 0.095*rr*sin(aa),
-                        fill="black", colour="white", linewidth=0.35)
+    aa <- (90 + seq(0, 324, by=36)) * pi/180; rr <- rep(c(2.1, 0.84), 5)   # radii in mm, so the star keeps its shape at any plot size
+    star <- grid::polygonGrob(x = grid::unit(0.5, "npc") + grid::unit(rr*cos(aa), "mm"),
+                              y = grid::unit(0.5, "npc") + grid::unit(rr*sin(aa), "mm"),
+                              gp = grid::gpar(fill="black", col="white", lwd=0.9))
+    pl <- pl + annotation_custom(star, xmin=fx, xmax=fx, ymin=fy, ymax=fy)
   }
   pl +
     scale_x_continuous("Standardized score vs comparison set  (0 = mean)",
