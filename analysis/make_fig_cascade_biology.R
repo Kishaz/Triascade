@@ -27,8 +27,10 @@ FIG6B_GROUPING <- Sys.getenv("FIG6B_GROUPING", "concordance")
 PROP_DIR <- Sys.getenv("FIG6_PROPOSAL_DIR", "")
 if (nzchar(PROP_DIR)) OUT <- PROP_DIR
 z <- function(v){ s<-sd(v,na.rm=TRUE); if(is.na(s)||s==0) v*0 else (v-mean(v,na.rm=TRUE))/s }
-# data-to-viz: Num & Num, many points per pair -> scatter / 2D density / hexbin;
-#   scatter + linear trend chosen; caveat: overplotting, handled with alpha.
+# data-to-viz: Num & Num, many points per pair -> scatter / 2D density / hexbin / bubble;
+#   2D histogram (square bins) + linear trend chosen: it shows where tumors concentrate;
+#   caveat: overplotting (solved by binning); bin size checked (0.3 z units) so the
+#   bands of tied scores stay visible.
 D <- do.call(rbind, lapply(WORKS, function(k){ s<-R[[k]]$scores
   data.frame(coh=k, y=s$y, S=z(s$sens_cohort), I=z(s$integ_cohort), X=z(s$exec_cohort)) }))
 hib <- function(v) as.integer(v > median(v))
@@ -44,9 +46,23 @@ PA <- rbind(data.frame(pair=names(rr)[1], x=D$S, y=D$I),
             data.frame(pair=names(rr)[3], x=D$I, y=D$X))
 PA$pair <- factor(PA$pair, levels=names(rr))
 rlab <- data.frame(pair=factor(names(rr),levels=names(rr)), r=sprintf("r = %.2f", rr))
+# Figure 6A data layer, set by FIG6A_STYLE:
+#   "bin2d" (default): tumors counted in square bins, cream to plum;
+#   "points": translucent points; "points_strong": larger, more opaque points;
+#   "count": one point per position, area proportional to the number of tumors there.
+# All show the same data and the same trend line.
+FIG6A_STYLE <- Sys.getenv("FIG6A_STYLE", "bin2d")
+pts <- switch(FIG6A_STYLE,
+  points        = list(geom_point(colour=PLUM, alpha=0.12, size=0.5, stroke=0)),
+  points_strong = list(geom_point(colour=PLUM, alpha=0.35, size=0.9, stroke=0)),
+  count         = list(geom_count(colour=PLUM, alpha=0.55, stroke=0),
+                       scale_size_area("Tumors", max_size=2.2, breaks=c(1,5,10))),
+  bin2d         = list(geom_bin_2d(binwidth=c(0.3,0.3)),
+                       scale_fill_gradient("Tumors", low=CREAM, high=PLUM)),
+  stop("unknown FIG6A_STYLE: ", FIG6A_STYLE))
 pa <- ggplot(PA, aes(x,y)) +
-  geom_point(colour=PLUM, alpha=0.12, size=0.5, stroke=0) +
-  geom_smooth(method="lm", se=FALSE, colour=SAND_DEEP, linewidth=0.6, formula=y~x) +
+  pts +
+  geom_smooth(method="lm", se=FALSE, colour=INK, linewidth=0.6, formula=y~x) +
   geom_text(data=rlab, aes(x=-2.7, y=2.9, label=r), hjust=0, vjust=1, inherit.aes=FALSE,
             family=PUB_FONT, size=(PT_BASE-1)/.pt, fontface=2, colour=INK) +
   facet_wrap(~pair, nrow=1) +

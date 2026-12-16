@@ -20,7 +20,7 @@
 # Run   : from the repository root, Rscript analysis/make_fig_s11_app_io.R
 # =============================================================================
 suppressPackageStartupMessages({ library(ggplot2); library(patchwork); library(png) })
-FONT <- "Helvetica"; PT <- 1 / .pt
+FONT <- "Arial"; PT <- 1 / .pt
 B9 <- 8 * PT; B8 <- 7.5 * PT
 
 # ---- run the app's own code ---------------------------------------------------

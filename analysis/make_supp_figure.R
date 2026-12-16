@@ -8,7 +8,7 @@
 suppressPackageStartupMessages({ library(data.table); library(pROC); library(ggplot2); library(cowplot) })
 source("ici_locked_reference.R")
 PANEL <- load_panel("ICI_98gene_panel.csv")
-FONT <- "Helvetica"
+FONT <- "Arial"
 
 loo_integration <- function(E, mode = "quantile") {
   vapply(seq_len(ncol(E)), function(i) {
