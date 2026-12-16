@@ -94,12 +94,12 @@ if(file.exists("svg_join_text.py")) system("python3 svg_join_text.py ../results/
 ## ---- the same alluvial in the style of the hand-edited Fig 3 master ----------
 # (results/figures/composite/edits/retired/Fig3_edits_stale.svg, panel e): same data
 # and colors as above; large bold stage titles set vertically above the strata,
-# wider stage spacing, capitalized labels, horizontal labels on the small cancer
+# wider stage spacing, lowercase archetype labels (as in the text), horizontal labels on the small cancer
 # strata, text sizes as measured on that panel. Drawn at its size (87 x 118 mm).
 # data-to-viz: Categoric > several categorical variables, nested flows -> sankey /
 # alluvial / treemap / grouped bars; alluvial kept (cancer -> archetype -> response
 # is a flow); caveat checked: ribbon widths are counts, ordered by response rate.
-CLAB <- c(`immune-intact`="Immune-intact", `Execution-impaired`="Execution-impaired", blocked="Blocked", cold="Cold")
+CLAB <- c(`immune-intact`="immune-intact", `Execution-impaired`="Execution-impaired", blocked="blocked", cold="cold")   # same case as the text and Figs 2 and 7
 alc2 <- alc; alc2$Archetype <- factor(CLAB[as.character(alc2$Archetype)], levels=unname(CLAB))
 SLAB2 <- function(s) ifelse(s == "Execution-impaired", "Execution-\nimpaired", as.character(s))
 pal2 <- setNames(unname(ACOL[ARCH]), unname(CLAB))
