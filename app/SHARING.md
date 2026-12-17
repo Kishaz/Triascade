@@ -61,5 +61,5 @@ The app then runs on an R server with the same behavior as a local installation.
   and the results table, and exports a cohort PDF.
 - **Load example cohort** loads the bundled example without an input file.
 
-**Research use only.** The app is investigational. It ships only public example data (an
-IMvigor210 subset) and contains no patient data.
+**Research use only.** The app is investigational. It ships only simulated example data
+and contains no patient data.

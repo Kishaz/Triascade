@@ -19,11 +19,6 @@
 
 ## Overview
 
-<p align="center">
-  <img src="../schematic/triascade_overview.png" alt="How Triascade works. (a) Each tumor's RNA-seq is ranked within its own transcriptome, the 98-gene panel is split into Sensory, Integration and Execution layers of activating and suppressive genes, and signed singscore gives one score per layer. (b) Against a comparison set of at least 30 tumors profiled the same way, each layer is standardized and the lowest layer below -0.5 SD names the archetype: cold, blocked, execution-impaired or immune-intact. (c) Triascade's output for the bundled example cohort: the layer gauge and cascade view of one tumor called Blocked, and the archetype breakdown of the cohort." width="900">
-</p>
-<p align="center"><sub>Panels a and b are schematic. Panel c is Triascade's own output for the bundled example cohort (a public IMvigor210 subset), as shown after "Try example cohort". Silhouettes and organs: <a href="https://smart.servier.com">Servier Medical Art</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Script: <a href="../schematic/make_overview.R"><code>schematic/make_overview.R</code></a>.</sub></p>
-
 - The **Immune Cascade Index (ICI)** is the method: a 98-gene, three-layer transcriptomic framework
   for reading the antitumor immune response to checkpoint blockade, developed in the accompanying
   study (manuscript in preparation).
@@ -112,7 +107,7 @@ Or from R, pointing at this folder:
 shiny::runApp("path/to/app")   # or shiny::runApp(".") from inside it
 ```
 
-**Load example cohort** in the sidebar loads the bundled public data, so no input file is needed.
+**Load example cohort** in the sidebar loads the bundled simulated data, so no input file is needed.
 
 ## Input format
 
@@ -124,7 +119,8 @@ A **gene × sample** table: first column = gene symbol, remaining columns = samp
 - Coverage of the 98 panel genes is reported; gene **aliases / Ensembl IDs** are mapped automatically.
 
 Download a ready-made template from the sidebar (**Download an input template**), or see
-[`example_cohort.csv`](example_cohort.csv) (a public IMvigor210 subset, 60 samples).
+[`example_cohort.csv`](example_cohort.csv) (60 simulated tumors, made by
+[`example/simulate_app_example.R`](../example/simulate_app_example.R)).
 
 ## Reproducibility
 
@@ -152,7 +148,7 @@ app/
 ├── run.R                   launcher (installs missing packages, starts the app)
 ├── references/
 │   └── ICI_panel_v1.rds    98-gene panel (v1) and alias map
-├── example_cohort.csv      example upload (public IMvigor210 subset)
+├── example_cohort.csv      example upload (60 simulated tumors)
 ├── www/                    logo and favicon (icon.svg/png, logo.svg/png)
 ├── README.md               this file
 ├── SHARING.md              deployment as a static in-browser bundle or on shinyapps.io
@@ -172,7 +168,7 @@ repository").
 
 Source code: **https://github.com/Kishaz/Triascade**
 
-Released under the [MIT License](LICENSE). The bundled example data are a public IMvigor210 subset.
+Released under the [MIT License](LICENSE). The bundled example data are simulated.
 
 ## Authors
 

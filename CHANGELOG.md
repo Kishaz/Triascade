@@ -20,6 +20,8 @@ Panel: ICI panel v1 (98 genes, unchanged). Scoring: signed singscore.
   against all genes in the sample.
 - The panel file is `references/ICI_panel_v1.rds`. It holds the panel and the gene alias map only.
 - Reports record the Triascade version, the panel version and the comparison set.
+- The app's example cohort is simulated (`example/simulate_app_example.R`). It replaces the
+  public IMvigor210 subset.
 
 ### Added
 
