@@ -1,0 +1,26 @@
+# OS
+.DS_Store
+**/.DS_Store
+
+# Cohort data (public, downloaded separately; see README)
+analysis/data/
+**/_dl/
+
+# Outputs written by the scripts (the figure-finishing scripts in results/figures/ are kept)
+results/*
+!results/figures/
+results/figures/*
+!results/figures/*.py
+analysis/*.rds
+analysis/*.png
+analysis/*.svg
+example/data/
+example/output/
+
+# R and Python session files
+.Rhistory
+.RData
+.Rproj.user/
+**/.venv/
+**/__pycache__/
+*.pyc

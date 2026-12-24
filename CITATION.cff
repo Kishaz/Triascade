@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use Triascade or the Immune Cascade Index (ICI), please cite this software. A manuscript describing the ICI is in preparation."
+title: "Triascade: Immune Cascade Index (ICI) scoring of tumor RNA"
+abstract: >-
+  An R/Shiny application and analysis code for the Immune Cascade Index (ICI), a
+  98-gene, three-layer (Sensory, Integration, Execution) transcriptomic read-out of
+  the antitumor immune response. Each tumor is scored by signed singscore against
+  its own transcriptome. Immune archetypes are called against a comparison set of
+  tumors profiled the same way. Research use only.
+type: software
+version: 1.0.0
+authors:
+  - family-names: Mwamburi
+    given-names: Samuel
+  - family-names: Bedi
+    given-names: Deepa
+  - family-names: Huang
+    given-names: Fengyuan
+  - family-names: Yates
+    given-names: Clayton
+repository-code: "https://github.com/Kishaz/Triascade"
+license: MIT
+keywords:
+  - immunotherapy
+  - immune checkpoint blockade
+  - transcriptomics
+  - RNA-seq
+  - tumor immunology
+  - Immune Cascade Index
