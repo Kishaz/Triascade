@@ -718,11 +718,13 @@ server <- function(input, output, session) {
   outputOptions(output, ".plotly_primer", suspendWhenHidden=FALSE)
   output$donut <- renderPlotly({ req(res(), res()$basis != "none"); s<-res()$scores; arch<-pal()$arch
     tab <- as.data.frame(table(factor(s$archetype, names(arch)))); names(tab)<-c("a","n"); tab<-tab[tab$n>0,]
-    plot_ly(tab, labels=~a, values=~n, type="pie", hole=0.58, sort=FALSE,
+    tab$lab <- sub("-", "-<br>", as.character(tab$a), fixed=TRUE)   # "execution-impaired" on two lines, so it fits inside its slice
+    plot_ly(tab, labels=~a, values=~n, text=~lab, type="pie", hole=0.58, sort=FALSE,
             marker=list(colors=unname(arch[as.character(tab$a)]), line=list(color="#ffffff", width=2)),
-            textinfo="label+percent", textfont=list(color=vapply(unname(arch[as.character(tab$a)]), ink, character(1)), size=16),
+            texttemplate="%{text}<br>%{percent:.1%}", textposition="inside", insidetextorientation="horizontal",
+            textfont=list(color=vapply(unname(arch[as.character(tab$a)]), ink, character(1)), size=15),
             hovertemplate="%{label}: %{value} patients (%{percent})<extra></extra>") |>
-      layout(showlegend=FALSE, margin=list(t=12,b=12,l=12,r=12),
+      layout(showlegend=FALSE, margin=list(t=12,b=12,l=12,r=12), uniformtext=list(minsize=11, mode="show"),
              font=list(color="black", family="Inter, system-ui, Arial, sans-serif")) |> config(displayModeBar=FALSE) })
   output$dl_cohort <- downloadHandler(
     filename = function(){ sl <- study_slug(); if (nzchar(sl)) sprintf("ICI_cohort_report_%s_%s.pdf", sl, Sys.Date()) else sprintf("ICI_cohort_report_%s.pdf", Sys.Date()) },
